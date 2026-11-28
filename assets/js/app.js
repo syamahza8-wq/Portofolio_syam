@@ -800,7 +800,6 @@ function initLivePreviewShimmer() {
   const section = document.getElementById('live-showcase');
   const skeleton = document.getElementById('live-preview-skeleton');
   const content = document.getElementById('live-preview-content');
-  const refreshBtn = document.getElementById('refresh-live-preview-btn');
   if (!section || !skeleton || !content) return;
 
   let hydratingTimer = null;
@@ -827,11 +826,6 @@ function initLivePreviewShimmer() {
     { threshold: 0.25 }
   );
   observer.observe(section);
-
-  refreshBtn?.addEventListener('click', () => {
-    triggerShimmerHydration(650);
-    showToast('Skeleton Shimmer', 'Memuat ulang preview status PORPROVSU.', 'info');
-  });
 }
 
 /* --------------------------------------------------------------------------
