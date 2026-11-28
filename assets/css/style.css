@@ -450,7 +450,7 @@ html:not([data-motion-ready="true"]) .interactive-pill:hover {
 .media-shimmer-box img {
   position: relative;
   z-index: 2;
-  transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.35s ease;
 }
 
 /* Card-level async skeleton overlay (triggered when filtering or refreshing preview) */
@@ -550,8 +550,20 @@ html:not([data-motion-ready="true"]) .interactive-pill:hover {
 }
 
 /* ==========================================================================
-   GSAP WORD-BY-WORD SCROLL REVEAL & SCRUBBED MANIFESTO
+   GSAP MASKING TEXT ANIMATION, WORD-BY-WORD REVEAL & IMAGE PARALLAX
    ========================================================================== */
+.text-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.text-mask-inner {
+  display: block;
+  will-change: transform, clip-path;
+}
+
 .word-mask {
   display: inline-block;
   overflow: hidden;
@@ -562,12 +574,54 @@ html:not([data-motion-ready="true"]) .interactive-pill:hover {
 
 .word-inner {
   display: inline-block;
-  will-change: transform, opacity;
+  will-change: transform, opacity, clip-path;
 }
 
 .scrub-word {
   display: inline-block;
   transition: color 0.15s ease;
+}
+
+/* Masked Image Parallax Frame */
+.img-parallax-frame {
+  overflow: hidden;
+  position: relative;
+}
+
+[data-image-parallax] {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* ==========================================================================
+   EDITORIAL PAGE TRANSITION CURTAIN (Non-blocking on initial load)
+   ========================================================================== */
+.page-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--bg-ink);
+  color: var(--ink-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  visibility: hidden;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.page-transition-curtain.is-active {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.page-transition-inner {
+  text-align: center;
+  padding: 1.5rem;
+  opacity: 0;
+  transform: translateY(14px);
 }
 
 /* ==========================================================================
@@ -807,5 +861,9 @@ html:not([data-motion-ready="true"]) .interactive-pill:hover {
   .portrait-3d-frame,
   .floating-dossier-pill {
     transition: none !important;
+  }
+
+  .page-transition-curtain {
+    display: none !important;
   }
 }

@@ -209,14 +209,14 @@
               <span class="atelier-tag atelier-tag-emerald">Web &amp; Flutter Developer</span>
             </div>
 
-            <!-- Editorial Fraunces Display Headline (Solid Ink, Optical Italic Contrast) -->
+            <!-- Editorial Fraunces Display Headline (Solid Ink, Line-Mask Reveal) -->
             <div class="space-y-3">
               <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold text-[var(--ink-primary)] tracking-[-0.025em] leading-[1.06]">
-                Muhammad Syam <br class="hidden sm:inline">
-                <span class="italic font-normal text-[var(--accent-cobalt)]">Ahza Tarigan</span>
+                <span class="text-mask-line"><span class="text-mask-inner" data-hero-mask>Muhammad Syam</span></span>
+                <span class="text-mask-line"><span class="text-mask-inner italic font-normal text-[var(--accent-cobalt)]" data-hero-mask>Ahza Tarigan</span></span>
               </h1>
               <p class="text-sm sm:text-base font-semibold text-[var(--ink-secondary)] tracking-tight">
-                Software Developer, Mobile &amp; Web Specialist, Atlet Petanque
+                <span class="text-mask-line"><span class="text-mask-inner" data-hero-mask>Software Developer, Mobile &amp; Web Specialist, Atlet Petanque</span></span>
               </p>
             </div>
 
@@ -279,12 +279,13 @@
           <div class="lg:col-span-5 flex justify-center lg:justify-end perspective-stage" data-parallax-y="-18">
             <div class="relative w-full max-w-[235px] sm:max-w-[265px] md:max-w-[290px] portrait-3d-frame" id="hero-portrait-card">
               <div class="atelier-portrait-shell">
-                <div class="media-shimmer-box relative rounded-[1.15rem] aspect-[4/5]" id="portrait-shimmer-box">
+                <div class="media-shimmer-box img-parallax-frame relative rounded-[1.15rem] aspect-[4/5]" id="portrait-shimmer-box">
                   <div class="media-shimmer-layer skeleton-shimmer" aria-hidden="true"></div>
                   <img src="syam.png"
                        alt="Muhammad Syam Ahza Tarigan"
                        id="hero-portrait-img"
-                       class="w-full h-full object-cover object-top opacity-0"
+                       data-image-parallax="9"
+                       class="w-full h-full object-cover object-[center_22%] opacity-0"
                        onload="this.classList.remove('opacity-0'); this.parentElement?.classList.add('is-loaded');"
                        onerror="this.src='https://ui-avatars.com/api/?name=Syam+Tarigan&background=161513&color=f7f4ee&size=512'; this.classList.remove('opacity-0'); this.parentElement?.classList.add('is-loaded');">
                   <div class="atelier-portrait-sheen"></div>
@@ -1024,16 +1025,19 @@
               </div>
 
               <div class="space-y-4">
-                <div class="h-28 rounded-xl border border-[var(--accent-clay-border)] bg-[var(--bg-elevated)] p-4 flex items-center justify-between overflow-hidden card-preview-visual">
-                  <div class="space-y-1">
+                <div class="h-28 rounded-xl border border-[var(--accent-clay-border)] bg-[var(--bg-elevated)] p-3.5 flex items-center justify-between gap-4 overflow-hidden card-preview-visual">
+                  <div class="space-y-1 min-w-0">
                     <span class="font-mono text-[10px] text-[var(--accent-clay)] font-semibold">ATLET KOTA MEDAN // JULI 2026</span>
-                    <div class="font-display text-lg font-semibold text-[var(--ink-primary)]">Liputan Media Olahraga</div>
+                    <div class="font-display text-lg font-semibold text-[var(--ink-primary)] truncate">Liputan Media Olahraga</div>
                     <div class="text-xs text-[var(--ink-secondary)]">Akurasi bosi logam &amp; fokus mental kompetitif</div>
                   </div>
-                  <div class="w-16 h-16 rounded-2xl bg-[var(--accent-clay-soft)] border border-[var(--accent-clay-border)] text-[var(--accent-clay)] flex items-center justify-center shrink-0">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-                    </svg>
+                  <div class="media-shimmer-box img-parallax-frame w-20 h-20 rounded-xl border border-[var(--accent-clay-border)] shrink-0">
+                    <div class="media-shimmer-layer skeleton-shimmer" aria-hidden="true"></div>
+                    <img src="syam.png"
+                         alt="Syam Atlet Petanque Kota Medan"
+                         data-image-parallax="11"
+                         class="w-full h-full object-cover object-[center_28%] opacity-0"
+                         onload="this.classList.remove('opacity-0'); this.parentElement?.classList.add('is-loaded');">
                   </div>
                 </div>
 
@@ -1347,6 +1351,14 @@
           <div class="flex flex-wrap gap-1.5 pt-1" id="modal-tags"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL PAGE TRANSITION CURTAIN -->
+  <div id="page-transition-curtain" class="page-transition-curtain" aria-hidden="true">
+    <div class="page-transition-inner" id="page-transition-inner">
+      <div class="font-mono text-xs text-[var(--ink-on-dark-muted)] mb-1" id="page-transition-index">ATELIER</div>
+      <div class="font-display text-2xl sm:text-4xl font-semibold text-[var(--ink-on-dark)]" id="page-transition-label">Memuat Bagian</div>
     </div>
   </div>
 

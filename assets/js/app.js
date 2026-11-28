@@ -103,24 +103,25 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* --------------------------------------------------------------------------
-   1. Portrait Image Skeleton Shimmer Resolution
+   1. Media Skeleton Shimmer Resolution (All .media-shimmer-box images)
    -------------------------------------------------------------------------- */
 function initImageShimmer() {
-  const box = document.getElementById('portrait-shimmer-box');
-  const img = document.getElementById('hero-portrait-img');
-  if (!box || !img) return;
+  document.querySelectorAll('.media-shimmer-box img').forEach((img) => {
+    const box = img.closest('.media-shimmer-box');
+    if (!box) return;
 
-  const reveal = () => {
-    img.classList.remove('opacity-0');
-    box.classList.add('is-loaded');
-  };
+    const reveal = () => {
+      img.classList.remove('opacity-0');
+      box.classList.add('is-loaded');
+    };
 
-  if (img.complete && img.naturalWidth > 0) {
-    reveal();
-  } else {
-    img.addEventListener('load', reveal, { once: true });
-    img.addEventListener('error', reveal, { once: true });
-  }
+    if (img.complete && img.naturalWidth > 0) {
+      reveal();
+    } else {
+      img.addEventListener('load', reveal, { once: true });
+      img.addEventListener('error', reveal, { once: true });
+    }
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -287,28 +288,16 @@ function initLenisAndGsap() {
     }
   }
 
-  // Smooth anchor scrolling via Lenis
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const href = anchor.getAttribute('href');
-      if (!href || href === '#') return;
-      const target = document.querySelector(href);
-      if (!target) return;
-
-      e.preventDefault();
-      if (lenisInstance) {
-        lenisInstance.scrollTo(target, { offset: -64, duration: 1.05 });
-      } else {
-        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-      }
-    });
-  });
+  // Page Transition Curtain + Lenis Anchor Navigation
+  initPageTransitionNavigation(hasGsap, reducedMotion);
 
   if (!hasGsap || reducedMotion) return;
 
+  initHeroMaskReveal();
   initWordScrubManifesto();
   initWordByWordScrollReveal();
   initParallaxLayers();
+  initImageParallax();
   initPinnedHorizontalScroll();
 
   // Refresh ScrollTrigger once web fonts settle so wrapped word positions are exact
@@ -317,6 +306,112 @@ function initLenisAndGsap() {
       window.ScrollTrigger.refresh();
     });
   }
+}
+
+/* --------------------------------------------------------------------------
+   5b. Editorial Page Transition Curtain & View Transition Helper
+   -------------------------------------------------------------------------- */
+const SECTION_TRANSITION_META = {
+  '#top': { index: '00 // BERANDA', label: 'Beranda Utama' },
+  '#tentang': { index: '01 // PROFIL & ETOS', label: 'Tentang Syam Tarigan' },
+  '#keahlian': { index: '02 // KETERAMPILAN', label: 'Keahlian & Tech Stack' },
+  '#proyek': { index: '03 // ARSIP KARYA', label: 'Proyek & Prestasi' },
+  '#live-showcase': { index: '04 // DEPLOYMENT', label: 'Portal PORPROVSU Live' },
+  '#kontak': { index: '05 // KOLABORASI', label: 'Kontak & Sosial Media' }
+};
+
+let isPageTransitioning = false;
+
+function initPageTransitionNavigation(hasGsap, reducedMotion) {
+  const curtain = document.getElementById('page-transition-curtain');
+  const inner = document.getElementById('page-transition-inner');
+  const indexEl = document.getElementById('page-transition-index');
+  const labelEl = document.getElementById('page-transition-label');
+
+  const jumpToTarget = (href, target) => {
+    const pinnedSt = href === '#proyek' && window.ScrollTrigger ? window.ScrollTrigger.getById('pinned-projects') : null;
+    const offset = href === '#proyek' || href === '#top' ? 0 : -64;
+    const numericY = pinnedSt
+      ? pinnedSt.start
+      : href === '#top'
+        ? 0
+        : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY + offset));
+
+    if (lenisInstance) {
+      lenisInstance.start();
+      lenisInstance.scrollTo(numericY, { immediate: true, force: true });
+    }
+    window.scrollTo({ top: numericY, behavior: 'auto' });
+
+    if (hasGsap && window.ScrollTrigger) {
+      window.ScrollTrigger.update();
+    }
+  };
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      e.preventDefault();
+      if (isPageTransitioning) return;
+
+      if (!hasGsap || reducedMotion || !curtain || !inner) {
+        jumpToTarget(href, target);
+        return;
+      }
+
+      isPageTransitioning = true;
+      const meta = SECTION_TRANSITION_META[href] || { index: 'ATELIER', label: target.id || 'Bagian' };
+      if (indexEl) indexEl.textContent = meta.index;
+      if (labelEl) labelEl.textContent = meta.label;
+
+      curtain.classList.add('is-active');
+
+      const tl = window.gsap.timeline({
+        onComplete: () => {
+          curtain.classList.remove('is-active');
+          isPageTransitioning = false;
+          if (lenisInstance) lenisInstance.start();
+          window.ScrollTrigger.refresh();
+        }
+      });
+
+      tl.set(curtain, { transformOrigin: 'bottom center', scaleY: 0 })
+        .to(curtain, { scaleY: 1, duration: 0.3, ease: 'power3.inOut' })
+        .fromTo(inner, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, '-=0.12')
+        .add(() => jumpToTarget(href, target))
+        .to(inner, { opacity: 0, y: -12, duration: 0.16, ease: 'power2.in' }, '+=0.05')
+        .set(curtain, { transformOrigin: 'top center' })
+        .to(curtain, { scaleY: 0, duration: 0.36, ease: 'power3.inOut' }, '-=0.04');
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   5c. Hero Line-Mask Text Animation (Immediate Non-Blocking Entry)
+   -------------------------------------------------------------------------- */
+function initHeroMaskReveal() {
+  const lines = document.querySelectorAll('[data-hero-mask]');
+  if (!lines.length) return;
+
+  window.gsap.fromTo(
+    lines,
+    {
+      yPercent: 105,
+      clipPath: 'inset(0 0 100% 0)'
+    },
+    {
+      yPercent: 0,
+      clipPath: 'inset(0 0 0% 0)',
+      duration: 0.78,
+      stagger: 0.1,
+      ease: 'power4.out',
+      clearProps: 'clipPath,transform'
+    }
+  );
 }
 
 /* --------------------------------------------------------------------------
@@ -403,13 +498,15 @@ function initWordByWordScrollReveal() {
 
     window.gsap.fromTo(
       words,
-      { yPercent: 112, opacity: 0 },
+      { yPercent: 112, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
       {
         yPercent: 0,
         opacity: 1,
-        duration: 0.65,
+        clipPath: 'inset(0 0 0% 0)',
+        duration: 0.7,
         ease: 'power3.out',
         stagger: 0.028,
+        clearProps: 'clipPath',
         scrollTrigger: {
           trigger: el,
           start: 'top 88%',
@@ -421,7 +518,7 @@ function initWordByWordScrollReveal() {
 }
 
 /* --------------------------------------------------------------------------
-   8. Multi-Layer Scroll Parallax
+   8. Multi-Layer Scroll Parallax & Masked Image Parallax
    -------------------------------------------------------------------------- */
 function initParallaxLayers() {
   const parallaxEls = document.querySelectorAll('[data-parallax-y]');
@@ -443,6 +540,50 @@ function initParallaxLayers() {
         }
       }
     );
+  });
+}
+
+function initImageParallax() {
+  const images = document.querySelectorAll('[data-image-parallax]');
+  images.forEach((img) => {
+    const shift = parseFloat(img.dataset.imageParallax) || 9;
+    const isInsideHorizontal = Boolean(img.closest('#horizontal-track'));
+    const triggerEl = img.closest('section') || img.parentElement;
+
+    if (isInsideHorizontal) {
+      window.gsap.fromTo(
+        img,
+        { scale: 1.2, xPercent: -shift },
+        {
+          scale: 1.2,
+          xPercent: shift,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: triggerEl,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    } else {
+      const isHeroImage = img.id === 'hero-portrait-img';
+      window.gsap.fromTo(
+        img,
+        { scale: 1.18, yPercent: isHeroImage ? -4 : -shift },
+        {
+          scale: 1.18,
+          yPercent: shift,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: triggerEl,
+            start: isHeroImage ? 'top top' : 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    }
   });
 }
 
