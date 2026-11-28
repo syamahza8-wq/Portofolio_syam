@@ -60,7 +60,7 @@ function initMagneticButtons() {
 function initInViewSpringReveals() {
   // Staggered Motion spring settle on Tech Stack & Contact grids
   inView(
-    '#keahlian .grid, #kontak .grid',
+    '#keahlian .skills-grid, #kontak .contact-cards-grid',
     (element) => {
       const cards = element.querySelectorAll('[data-motion-card]');
       if (!cards.length) return;

@@ -17,40 +17,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Lenis Recommended Base Stylesheet -->
+  <!-- Lenis Base Stylesheet -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            atelier: {
-              paper: '#f7f4ee',
-              surface: '#fcfaf6',
-              ink: '#161513',
-              muted: '#4a4740',
-              cobalt: '#1d4ed8',
-              clay: '#c23b2b',
-              emerald: '#147a47',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Custom Hallmark Atelier System -->
+  <!-- Pure Production CSS (Zero Tailwind CDN Runtime) -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="atelier-canvas text-[var(--ink-primary)] font-sans min-h-screen relative">
+<body class="atelier-canvas">
 
   <!-- Subtle Tactile Paper Texture -->
   <div class="paper-grain-overlay" aria-hidden="true"></div>
@@ -63,172 +36,161 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" aria-live="polite"></div>
 
-  <!-- Floating Mobile Left Sidebar Trigger -->
-  <button id="mobile-menu-btn"
-          class="fixed top-4 left-4 z-40 md:hidden w-11 h-11 rounded-xl bg-[#fcfaf6]/95 backdrop-blur-xl border border-[var(--border-hairline)] shadow-md text-[var(--ink-primary)] hover:border-[var(--border-strong)] active:scale-95 transition-transform flex items-center justify-center"
-          aria-label="Buka Menu Sidebar">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-    </svg>
-  </button>
+  <!-- Mobile Sticky Topbar (Zero Floating Overlap on Scroll) -->
+  <div class="mobile-topbar">
+    <div class="mobile-topbar-left">
+      <button id="mobile-menu-btn" class="mobile-menu-trigger" aria-label="Buka Menu Sidebar">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <a href="#top" class="mobile-topbar-brand">
+        <span class="mobile-topbar-name">Syam Ahza Tarigan</span>
+        <span class="mobile-topbar-sub">RPL &amp; Atlet Petanque Medan</span>
+      </a>
+    </div>
+    <a href="#kontak" class="btn-atelier-primary btn-compact" data-magnetic>Hubungi</a>
+  </div>
 
   <!-- Mobile Sidebar Overlay Backdrop -->
-  <div id="mobile-sidebar-backdrop" class="fixed inset-0 z-50 bg-[#161513]/40 backdrop-blur-sm md:hidden"></div>
+  <div id="mobile-sidebar-backdrop"></div>
 
   <!-- Mobile Drawer Sidebar -->
-  <aside id="mobile-sidebar"
-         class="fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 max-w-[85vw] bg-[var(--bg-surface)] border-r border-[var(--border-hairline)] shadow-2xl p-5 flex flex-col justify-between md:hidden"
-         aria-label="Menu Navigasi Mobile">
+  <aside id="mobile-sidebar" aria-label="Menu Navigasi Mobile">
     <div>
-      <div class="flex items-center justify-between pb-4 border-b border-[var(--border-hairline)]">
-        <div class="flex items-center gap-2.5">
-          <button id="mobile-sidebar-close"
-                  class="p-2 rounded-xl bg-[var(--bg-tint)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] transition-colors flex items-center justify-center active:scale-95"
-                  aria-label="Tutup Menu Sidebar">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <div class="drawer-header">
+        <div class="drawer-header-left">
+          <button id="mobile-sidebar-close" class="drawer-close-btn" aria-label="Tutup Menu Sidebar">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
-          <span class="font-display font-semibold text-[var(--ink-primary)] text-base">Indeks Portfolio</span>
+          <span class="brand-name">Indeks Portfolio</span>
         </div>
-        <div class="w-8 h-8 rounded-full overflow-hidden border border-[var(--border-strong)] shrink-0">
-          <img src="syam.png" alt="Syam Tarigan" class="w-full h-full object-cover object-top">
-        </div>
-      </div>
-
-      <div class="mt-4 p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-hairline)] flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full overflow-hidden border border-[var(--border-strong)] shrink-0">
-          <img src="syam.png" alt="Muhammad Syam Ahza Tarigan" class="w-full h-full object-cover object-top">
-        </div>
-        <div class="min-w-0">
-          <div class="font-semibold text-[var(--ink-primary)] text-sm truncate">Syam Ahza Tarigan</div>
-          <p class="text-[11px] text-[var(--ink-muted)] truncate">SMK Tritech RPL — Petanque Medan</p>
+        <div class="brand-avatar">
+          <img src="syam.png" alt="Syam Tarigan">
         </div>
       </div>
 
-      <nav class="py-5 space-y-1.5" aria-label="Navigasi Mobile">
-        <a href="#tentang" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[var(--ink-secondary)] hover:bg-[var(--bg-tint)] hover:text-[var(--ink-primary)] font-semibold text-sm transition-colors">
+      <div class="drawer-profile-card">
+        <div class="brand-avatar">
+          <img src="syam.png" alt="Muhammad Syam Ahza Tarigan">
+        </div>
+        <div style="min-width: 0;">
+          <div style="font-weight: 700; font-size: 0.86rem; color: var(--ink-primary);">Syam Ahza Tarigan</div>
+          <p class="brand-sub">SMK Tritech RPL — Petanque Medan</p>
+        </div>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Navigasi Mobile">
+        <a href="#tentang" class="mobile-nav-link">
           <span>Tentang Saya</span>
-          <span class="font-mono text-[11px] text-[var(--ink-muted)]">01</span>
+          <span class="section-index-label">01</span>
         </a>
-        <a href="#keahlian" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[var(--ink-secondary)] hover:bg-[var(--bg-tint)] hover:text-[var(--ink-primary)] font-semibold text-sm transition-colors">
+        <a href="#keahlian" class="mobile-nav-link">
           <span>Keahlian &amp; Stack</span>
-          <span class="font-mono text-[11px] text-[var(--ink-muted)]">02</span>
+          <span class="section-index-label">02</span>
         </a>
-        <a href="#proyek" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[var(--ink-secondary)] hover:bg-[var(--bg-tint)] hover:text-[var(--ink-primary)] font-semibold text-sm transition-colors">
+        <a href="#proyek" class="mobile-nav-link">
           <span>Arsip Proyek</span>
-          <span class="font-mono text-[11px] text-[var(--ink-muted)]">03</span>
+          <span class="section-index-label">03</span>
         </a>
-        <a href="#live-showcase" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[var(--ink-secondary)] hover:bg-[var(--bg-tint)] hover:text-[var(--ink-primary)] font-semibold text-sm transition-colors">
+        <a href="#live-showcase" class="mobile-nav-link">
           <span>PORPROVSU Live</span>
-          <span class="font-mono text-[11px] text-[var(--ink-muted)]">04</span>
+          <span class="section-index-label">04</span>
         </a>
-        <a href="#kontak" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[var(--ink-secondary)] hover:bg-[var(--bg-tint)] hover:text-[var(--ink-primary)] font-semibold text-sm transition-colors">
+        <a href="#kontak" class="mobile-nav-link">
           <span>Kontak &amp; DM</span>
-          <span class="font-mono text-[11px] text-[var(--ink-muted)]">05</span>
+          <span class="section-index-label">05</span>
         </a>
       </nav>
     </div>
 
-    <div class="pt-4 border-t border-[var(--border-hairline)] space-y-2.5">
-      <div class="text-xs font-medium text-[var(--ink-muted)]">Pesan Langsung</div>
-      <div class="grid grid-cols-2 gap-2">
-        <a href="https://www.instagram.com/syam_ahza_at_kr/" target="_blank" rel="noopener noreferrer"
-           class="py-2.5 px-3 rounded-xl bg-[var(--accent-clay)] hover:opacity-90 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-opacity">
-          <span>Instagram</span>
-        </a>
-        <a href="https://www.tiktok.com/@orang_hideng" target="_blank" rel="noopener noreferrer"
-           class="py-2.5 px-3 rounded-xl bg-[var(--ink-primary)] hover:opacity-90 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-opacity">
-          <span>TikTok</span>
-        </a>
+    <div class="drawer-footer">
+      <div style="font-size: 0.75rem; font-weight: 600; color: var(--ink-muted);">Pesan Langsung</div>
+      <div class="drawer-dm-grid">
+        <a href="https://www.instagram.com/syam_ahza_at_kr/" target="_blank" rel="noopener noreferrer" class="drawer-dm-btn drawer-dm-ig">Instagram</a>
+        <a href="https://www.tiktok.com/@orang_hideng" target="_blank" rel="noopener noreferrer" class="drawer-dm-btn drawer-dm-tt">TikTok</a>
       </div>
     </div>
   </aside>
 
   <!-- Desktop Atelier Header -->
-  <header class="sticky top-0 z-30 hidden md:block border-b border-[var(--border-hairline)] bg-[#f7f4ee]/90 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div class="w-9 h-9 rounded-full overflow-hidden border border-[var(--border-strong)] group-hover:scale-105 transition-transform">
-          <img src="syam.png" alt="Syam" class="w-full h-full object-cover object-top" onerror="this.src='https://ui-avatars.com/api/?name=Syam+Tarigan&background=161513&color=f7f4ee'">
+  <header class="desktop-header">
+    <div class="container desktop-header-inner">
+      <a href="#top" class="brand-link">
+        <div class="brand-avatar">
+          <img src="syam.png" alt="Syam" onerror="this.src='https://ui-avatars.com/api/?name=Syam+Tarigan&background=161513&color=f7f4ee'">
         </div>
         <div>
-          <div class="font-display font-semibold text-[var(--ink-primary)] text-base leading-tight">
-            Syam Ahza Tarigan
-          </div>
-          <p class="text-[11px] text-[var(--ink-muted)] leading-tight">Medan — RPL &amp; Petanque</p>
+          <div class="brand-name">Syam Ahza Tarigan</div>
+          <p class="brand-sub">Medan — RPL &amp; Petanque</p>
         </div>
       </a>
 
-      <nav class="flex items-center gap-1 text-sm font-medium text-[var(--ink-secondary)]" aria-label="Navigasi Utama">
-        <a href="#tentang" class="nav-editorial-link px-3 py-1.5 rounded-lg hover:text-[var(--ink-primary)] hover:bg-[#efeae0]/70 whitespace-nowrap">Tentang</a>
-        <a href="#keahlian" class="nav-editorial-link px-3 py-1.5 rounded-lg hover:text-[var(--ink-primary)] hover:bg-[#efeae0]/70 whitespace-nowrap">Keahlian</a>
-        <a href="#proyek" class="nav-editorial-link px-3 py-1.5 rounded-lg hover:text-[var(--ink-primary)] hover:bg-[#efeae0]/70 whitespace-nowrap">Arsip Karya</a>
-        <a href="#live-showcase" class="nav-editorial-link px-3 py-1.5 rounded-lg hover:text-[var(--ink-primary)] hover:bg-[#efeae0]/70 whitespace-nowrap">Live Web</a>
-        <a href="#kontak" class="nav-editorial-link px-3 py-1.5 rounded-lg hover:text-[var(--ink-primary)] hover:bg-[#efeae0]/70 whitespace-nowrap">Kontak</a>
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <a href="#tentang" class="nav-editorial-link">Tentang</a>
+        <a href="#keahlian" class="nav-editorial-link">Keahlian</a>
+        <a href="#proyek" class="nav-editorial-link">Arsip Karya</a>
+        <a href="#live-showcase" class="nav-editorial-link">Live Web</a>
+        <a href="#kontak" class="nav-editorial-link">Kontak</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="header-actions">
         <a href="https://www.instagram.com/syam_ahza_at_kr/" target="_blank" rel="noopener noreferrer"
-           class="btn-atelier-ghost p-2 rounded-lg" title="Instagram @syam_ahza_at_kr" aria-label="Instagram">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+           class="btn-atelier-ghost btn-icon-only" title="Instagram @syam_ahza_at_kr" aria-label="Instagram">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
         <a href="https://www.tiktok.com/@orang_hideng" target="_blank" rel="noopener noreferrer"
-           class="btn-atelier-ghost p-2 rounded-lg" title="TikTok @orang_hideng" aria-label="TikTok">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+           class="btn-atelier-ghost btn-icon-only" title="TikTok @orang_hideng" aria-label="TikTok">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
         </a>
-        <a href="#kontak" class="btn-atelier-primary py-2 px-4 text-xs" data-magnetic>
+        <a href="#kontak" class="btn-atelier-primary btn-compact" data-magnetic>
           <span>Hubungi Saya</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main id="top" class="relative z-10">
+  <main id="top" style="position: relative; z-index: 10;">
 
     <!-- ======================================================================
          BAND 1: ASYMMETRIC ATELIER HERO (Immediate Entry, Zero Splash Gate)
          ====================================================================== -->
-    <section class="pt-20 pb-10 sm:pt-12 sm:pb-14 lg:pt-16 lg:pb-16 relative overflow-hidden">
-      <!-- Subtle Architectural Parallax Background Ring -->
-      <div class="pointer-events-none absolute -top-24 right-[6%] w-80 h-80 rounded-full border border-[var(--border-hairline)] opacity-60 hidden lg:block" data-parallax-y="32" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute top-16 right-[14%] w-44 h-44 rounded-full border border-[var(--accent-clay-border)] opacity-45 hidden lg:block" data-parallax-y="-22" aria-hidden="true"></div>
+    <section class="hero-section">
+      <div class="hero-bg-ring hero-bg-ring-outer" data-parallax-y="32" aria-hidden="true"></div>
+      <div class="hero-bg-ring hero-bg-ring-inner" data-parallax-y="-22" aria-hidden="true"></div>
 
-      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 relative">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="container">
+        <div class="hero-grid">
 
           <!-- Left Column: Editorial Typography & Immediate Proof -->
-          <div class="lg:col-span-7 space-y-6 min-w-0">
-
-            <!-- Clean Discipline Ledger (Hairline dividers, zero AI pill soup) -->
-            <div class="flex flex-wrap items-center gap-2.5 text-xs font-medium text-[var(--ink-secondary)]">
+          <div class="hero-copy">
+            <div class="hero-tags">
               <span class="atelier-tag atelier-tag-cobalt">SMK Tritech Informatika RPL</span>
-              <span class="h-3.5 w-px bg-[var(--border-strong)] hidden sm:inline-block" aria-hidden="true"></span>
+              <span class="hairline-sep" aria-hidden="true"></span>
               <span class="atelier-tag atelier-tag-clay">Atlet Petanque Kota Medan</span>
-              <span class="h-3.5 w-px bg-[var(--border-strong)] hidden sm:inline-block" aria-hidden="true"></span>
+              <span class="hairline-sep" aria-hidden="true"></span>
               <span class="atelier-tag atelier-tag-emerald">Web &amp; Flutter Developer</span>
             </div>
 
-            <!-- Editorial Fraunces Display Headline (Solid Ink, Line-Mask Reveal) -->
-            <div class="space-y-3">
-              <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold text-[var(--ink-primary)] tracking-[-0.025em] leading-[1.06]">
+            <div class="hero-headline-group">
+              <h1 class="hero-title">
                 <span class="text-mask-line"><span class="text-mask-inner" data-hero-mask>Muhammad Syam</span></span>
-                <span class="text-mask-line"><span class="text-mask-inner italic font-normal text-[var(--accent-cobalt)]" data-hero-mask>Ahza Tarigan</span></span>
+                <span class="text-mask-line"><span class="text-mask-inner text-italic text-cobalt" style="font-weight: 400;" data-hero-mask>Ahza Tarigan</span></span>
               </h1>
-              <p class="text-sm sm:text-base font-semibold text-[var(--ink-secondary)] tracking-tight">
+              <p class="hero-subtitle">
                 <span class="text-mask-line"><span class="text-mask-inner" data-hero-mask>Software Developer, Mobile &amp; Web Specialist, Atlet Petanque</span></span>
               </p>
             </div>
 
-            <!-- Concise Value Statement -->
-            <p class="text-[var(--ink-secondary)] text-sm sm:text-base leading-relaxed max-w-xl">
+            <p class="hero-lead">
               Membangun aplikasi web dan mobile yang fungsional dari Medan, Sumatera Utara, sembari mengejar prestasi kompetitif di arena olahraga Petanque.
             </p>
 
-            <!-- Tactile 5-State CTAs -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
+            <div class="hero-actions">
               <a href="#kontak" class="btn-atelier-primary" data-magnetic>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                 </svg>
                 <span>Hubungi Saya</span>
@@ -236,85 +198,74 @@
 
               <a href="#proyek" class="btn-atelier-secondary" data-magnetic>
                 <span>Eksplor Arsip Karya</span>
-                <svg class="w-4 h-4 text-[var(--ink-muted)]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" style="color: var(--ink-muted);">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                 </svg>
               </a>
             </div>
 
-            <!-- Integrated Atelier Key-Facts Ledger (Replaces generic SaaS stat card row) -->
-            <div id="stats-section" class="pt-6 border-t border-[var(--border-hairline)] grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+            <div id="stats-section" class="stats-ledger">
               <div>
-                <div class="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink-primary)]">
-                  <span class="stat-number" data-target="7">7</span>+
-                </div>
-                <div class="text-xs font-semibold text-[var(--ink-primary)] mt-0.5">Karya Teruji</div>
-                <div class="text-[11px] text-[var(--ink-muted)]">Web, POS, Flutter</div>
+                <div class="stat-value"><span class="stat-number" data-target="7">7</span>+</div>
+                <div class="stat-label">Karya Teruji</div>
+                <div class="stat-sub">Web, POS, Flutter</div>
               </div>
               <div>
-                <div class="font-display text-2xl sm:text-3xl font-semibold text-[var(--accent-clay)]">
-                  <span class="stat-number" data-target="100">100</span>%
-                </div>
-                <div class="text-xs font-semibold text-[var(--ink-primary)] mt-0.5">Disiplin Atlet</div>
-                <div class="text-[11px] text-[var(--ink-muted)]">Presisi &amp; target</div>
+                <div class="stat-value text-clay"><span class="stat-number" data-target="100">100</span>%</div>
+                <div class="stat-label">Disiplin Atlet</div>
+                <div class="stat-sub">Presisi &amp; target</div>
               </div>
               <div>
-                <div class="font-display text-2xl sm:text-3xl font-semibold text-[var(--accent-cobalt)]">
-                  <span class="stat-number" data-target="3">3</span>+
-                </div>
-                <div class="text-xs font-semibold text-[var(--ink-primary)] mt-0.5">Multi-Device</div>
-                <div class="text-[11px] text-[var(--ink-muted)]">Web, Android, Desktop</div>
+                <div class="stat-value text-cobalt"><span class="stat-number" data-target="3">3</span>+</div>
+                <div class="stat-label">Multi-Device</div>
+                <div class="stat-sub">Web, Android, Desktop</div>
               </div>
               <div>
-                <div class="font-display text-2xl sm:text-3xl font-semibold text-[var(--accent-emerald)]">
-                  <span class="stat-number" data-target="2026">2026</span>
-                </div>
-                <div class="text-xs font-semibold text-[var(--ink-primary)] mt-0.5">Liputan Media</div>
-                <div class="text-[11px] text-[var(--ink-muted)]">Petanque Medan</div>
+                <div class="stat-value text-emerald"><span class="stat-number" data-target="2026">2026</span></div>
+                <div class="stat-label">Liputan Media</div>
+                <div class="stat-sub">Petanque Medan</div>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Parallax 3D Portrait Frame with Skeleton Shimmer Layer -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end perspective-stage" data-parallax-y="-18">
-            <div class="relative w-full max-w-[235px] sm:max-w-[265px] md:max-w-[290px] portrait-3d-frame" id="hero-portrait-card">
+          <!-- Right Column: Parallax 3D Portrait Frame with Masked Image Parallax & Shimmer -->
+          <div class="hero-media" data-parallax-y="-18">
+            <div class="portrait-3d-frame" id="hero-portrait-card">
               <div class="atelier-portrait-shell">
-                <div class="media-shimmer-box img-parallax-frame relative rounded-[1.15rem] aspect-[4/5]" id="portrait-shimmer-box">
+                <div class="media-shimmer-box img-parallax-frame portrait-aspect" id="portrait-shimmer-box">
                   <div class="media-shimmer-layer skeleton-shimmer" aria-hidden="true"></div>
                   <img src="syam.png"
                        alt="Muhammad Syam Ahza Tarigan"
                        id="hero-portrait-img"
                        data-image-parallax="9"
-                       class="w-full h-full object-cover object-[center_22%] opacity-0"
+                       class="portrait-img opacity-0"
                        onload="this.classList.remove('opacity-0'); this.parentElement?.classList.add('is-loaded');"
                        onerror="this.src='https://ui-avatars.com/api/?name=Syam+Tarigan&background=161513&color=f7f4ee&size=512'; this.classList.remove('opacity-0'); this.parentElement?.classList.add('is-loaded');">
                   <div class="atelier-portrait-sheen"></div>
                 </div>
               </div>
 
-              <!-- Floating Dossier Pill 1: Petanque -->
-              <div class="floating-dossier-pill -top-3 -left-4 sm:-left-6 animate-bob">
-                <span class="w-7 h-7 rounded-full bg-[var(--accent-clay-soft)] border border-[var(--accent-clay-border)] text-[var(--accent-clay)] flex items-center justify-center shrink-0">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <div class="floating-dossier-pill pill-top-left animate-bob">
+                <span class="pill-icon-circle pill-icon-clay">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>
                   </svg>
                 </span>
                 <div>
-                  <div class="text-[11px] font-bold text-[var(--ink-primary)] leading-tight">Atlet Petanque</div>
-                  <div class="text-[10px] font-medium text-[var(--accent-clay)] leading-tight">Liputan Juli 2026</div>
+                  <div class="pill-title">Atlet Petanque</div>
+                  <div class="pill-sub text-clay">Liputan Juli 2026</div>
                 </div>
               </div>
 
-              <!-- Floating Dossier Pill 2: Software Dev -->
-              <div class="floating-dossier-pill -bottom-3 -right-4 sm:-right-6 animate-bob-delayed">
-                <span class="w-7 h-7 rounded-full bg-[var(--accent-cobalt-soft)] border border-[var(--accent-cobalt-border)] text-[var(--accent-cobalt)] flex items-center justify-center shrink-0">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <div class="floating-dossier-pill pill-bottom-right animate-bob-delayed">
+                <span class="pill-icon-circle pill-icon-cobalt">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
                   </svg>
                 </span>
                 <div>
-                  <div class="text-[11px] font-bold text-[var(--ink-primary)] leading-tight">Software Dev</div>
-                  <div class="text-[10px] font-medium text-[var(--accent-cobalt)] leading-tight">Web &amp; Flutter</div>
+                  <div class="pill-title">Software Dev</div>
+                  <div class="pill-sub text-cobalt">Web &amp; Flutter</div>
                 </div>
               </div>
             </div>
@@ -327,36 +278,35 @@
     <!-- ======================================================================
          BAND 2: KINETIC EDITORIAL MARQUEE RIBBON
          ====================================================================== -->
-    <div class="marquee-viewport py-3.5 select-none" aria-label="Fokus Keahlian dan Disiplin">
-      <div class="marquee-track text-xs sm:text-sm font-medium text-[var(--ink-secondary)]">
-        <div class="flex items-center gap-6 px-3">
+    <div class="marquee-viewport" aria-label="Fokus Keahlian dan Disiplin">
+      <div class="marquee-track">
+        <div class="marquee-group">
           <span>Rekayasa Perangkat Lunak</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-clay)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg width="14" height="14" class="text-clay" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
           <span>Flutter Multi-Platform</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-cobalt)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          <svg width="14" height="14" class="text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
           <span>Portal PORPROVSU Live</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-emerald)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg width="14" height="14" class="text-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
           <span>Atlet Petanque Kota Medan</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-clay)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg width="14" height="14" class="text-clay" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
           <span>SQLite &amp; Hive Offline-First</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-cobalt)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M4 12h16"/></svg>
+          <svg width="14" height="14" class="text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M4 12h16"/></svg>
           <span>Branding UMKM Medan</span>
-          <svg class="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg width="14" height="14" style="color: var(--ink-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
         </div>
-        <!-- Duplicated track for seamless loop -->
-        <div class="flex items-center gap-6 px-3" aria-hidden="true">
+        <div class="marquee-group" aria-hidden="true">
           <span>Rekayasa Perangkat Lunak</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-clay)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg width="14" height="14" class="text-clay" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
           <span>Flutter Multi-Platform</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-cobalt)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          <svg width="14" height="14" class="text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
           <span>Portal PORPROVSU Live</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-emerald)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg width="14" height="14" class="text-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
           <span>Atlet Petanque Kota Medan</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-clay)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg width="14" height="14" class="text-clay" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
           <span>SQLite &amp; Hive Offline-First</span>
-          <svg class="w-3.5 h-3.5 text-[var(--accent-cobalt)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M4 12h16"/></svg>
+          <svg width="14" height="14" class="text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M4 12h16"/></svg>
           <span>Branding UMKM Medan</span>
-          <svg class="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          <svg width="14" height="14" style="color: var(--ink-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
         </div>
       </div>
     </div>
@@ -364,164 +314,157 @@
     <!-- ======================================================================
          BAND 3: SCROLL-SCRUBBED WORD-BY-WORD MANIFESTO & ASYMMETRIC BIO (#tentang)
          ====================================================================== -->
-    <section id="tentang" class="py-16 md:py-24 relative">
-      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-14 md:space-y-20">
+    <section id="tentang" class="section-pad">
+      <div class="container tentang-stack">
 
-        <!-- Scrubbed Word-by-Word Scroll Reveal Manifesto -->
-        <div class="border-b border-[var(--border-hairline)] pb-12 md:pb-16">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-3">
-              <div class="font-mono text-xs text-[var(--ink-muted)]">01 / Profil &amp; Etos</div>
+        <div class="manifesto-wrap">
+          <div class="manifesto-grid">
+            <div class="manifesto-label">
+              <div class="section-index-label">01 / Profil &amp; Etos</div>
             </div>
-            <div class="lg:col-span-9">
-              <p class="font-display text-2xl sm:text-4xl lg:text-[2.6rem] leading-[1.22] tracking-tight text-[var(--ink-primary)]" data-word-scrub>
+            <div class="manifesto-quote-col">
+              <p class="manifesto-quote" data-word-scrub>
                 Satu milimeter sudut lemparan bosi logam di lapangan Petanque menentukan kemenangan — ketenangan dan presisi yang sama saya terapkan pada setiap baris kode web dan Flutter.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Asymmetric 2-Column Editorial Bio + Interactive Hover Cards -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-
-          <!-- Left 7 Cols: Word-by-Word Scroll Reveal Narrative -->
-          <div class="lg:col-span-7 space-y-6 min-w-0">
-            <div class="space-y-2">
-              <h2 class="font-display text-2xl sm:text-4xl font-semibold text-[var(--ink-primary)] tracking-tight" data-word-reveal>
+        <div class="bio-grid">
+          <div class="bio-narrative">
+            <div class="bio-heading-block">
+              <h2 class="section-heading" data-word-reveal>
                 Tentang Muhammad Syam Ahza Tarigan
               </h2>
-              <p class="text-sm text-[var(--ink-muted)] font-medium">
+              <p class="bio-subline">
                 Siswa RPL SMK Tritech Informatika Medan dan Atlet Muda Kota Medan
               </p>
             </div>
 
-            <div class="space-y-4 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+            <div class="bio-paragraphs">
               <p data-word-reveal>
-                Saya adalah <strong class="text-[var(--ink-primary)] font-semibold">Muhammad Syam Ahza Tarigan</strong>, seorang pelajar jurusan Rekayasa Perangkat Lunak di SMK Tritech Informatika Medan sekaligus atlet muda cabang olahraga Petanque asal Kota Medan.
+                Saya adalah <strong style="color: var(--ink-primary); font-weight: 600;">Muhammad Syam Ahza Tarigan</strong>, seorang pelajar jurusan Rekayasa Perangkat Lunak di SMK Tritech Informatika Medan sekaligus atlet muda cabang olahraga Petanque asal Kota Medan.
               </p>
               <p data-word-reveal>
-                Di dunia teknologi, saya berfokus pada pengembangan aplikasi web dan mobile lintas platform modern menggunakan <span class="font-semibold text-[var(--accent-cobalt)]">HTML, CSS, JavaScript, dan Flutter</span>. Saya terbiasa membangun solusi perangkat lunak yang terstruktur, ringan, dan siap pakai mulai dari sistem informasi manajemen sekolah, aplikasi kasir multi-perangkat, hingga absensi PKL berbasis lokasi GPS.
+                Di dunia teknologi, saya berfokus pada pengembangan aplikasi web dan mobile lintas platform modern menggunakan <span class="text-cobalt" style="font-weight: 600;">HTML, CSS, JavaScript, dan Flutter</span>. Saya terbiasa membangun solusi perangkat lunak yang terstruktur, ringan, dan siap pakai mulai dari sistem informasi manajemen sekolah, aplikasi kasir multi-perangkat, hingga absensi PKL berbasis lokasi GPS.
               </p>
             </div>
 
-            <!-- Flat Hairline Architectural Ledger (No Card-in-Card) -->
-            <div class="pt-4 border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
-              <div class="py-3.5 flex items-center justify-between gap-4">
-                <span class="text-xs font-medium text-[var(--ink-muted)]">Pendidikan Formal</span>
-                <span class="text-xs sm:text-sm font-semibold text-[var(--ink-primary)] text-right">SMK Tritech Informatika Medan (RPL)</span>
+            <div class="ledger-list">
+              <div class="ledger-row">
+                <span class="ledger-key">Pendidikan Formal</span>
+                <span class="ledger-val">SMK Tritech Informatika Medan (RPL)</span>
               </div>
-              <div class="py-3.5 flex items-center justify-between gap-4">
-                <span class="text-xs font-medium text-[var(--ink-muted)]">Cabang Olahraga</span>
-                <span class="text-xs sm:text-sm font-semibold text-[var(--accent-clay)] text-right">Petanque Kota Medan (Liputan Juli 2026)</span>
+              <div class="ledger-row">
+                <span class="ledger-key">Cabang Olahraga</span>
+                <span class="ledger-val text-clay">Petanque Kota Medan (Liputan Juli 2026)</span>
               </div>
-              <div class="py-3.5 flex items-center justify-between gap-4">
-                <span class="text-xs font-medium text-[var(--ink-muted)]">Karakter Kerja</span>
-                <span class="text-xs sm:text-sm font-semibold text-[var(--ink-primary)] text-right">Gigih, Adaptif, Berorientasi Target</span>
+              <div class="ledger-row">
+                <span class="ledger-key">Karakter Kerja</span>
+                <span class="ledger-val">Gigih, Adaptif, Berorientasi Target</span>
               </div>
             </div>
           </div>
 
-          <!-- Right 5 Cols: 3 Interactive Atelier Spotlight Cards -->
-          <div class="lg:col-span-5 space-y-4 min-w-0">
-            <article class="atelier-card atelier-card-hover p-5 sm:p-6" data-spotlight-card data-motion-card>
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-2">
-                  <div class="w-9 h-9 rounded-xl bg-[var(--accent-cobalt-soft)] border border-[var(--accent-cobalt-border)] text-[var(--accent-cobalt)] flex items-center justify-center">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <div class="capability-stack">
+            <article class="atelier-card atelier-card-hover capability-card" data-spotlight-card data-motion-card>
+              <div class="capability-row">
+                <div class="capability-body">
+                  <div class="card-icon-box icon-cobalt">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                     </svg>
                   </div>
-                  <h3 class="text-base font-bold text-[var(--ink-primary)]">Rekayasa Web &amp; Frontend</h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                  <h3 class="capability-title">Rekayasa Web &amp; Frontend</h3>
+                  <p class="capability-desc">
                     Arsitektur web modern yang terstruktur rapi, antarmuka responsif di berbagai perangkat, serta performa kode yang bersih.
                   </p>
                 </div>
-                <svg class="w-4 h-4 text-[var(--ink-muted)] shrink-0 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <svg width="16" height="16" class="card-hover-arrow" style="color: var(--ink-muted); flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
                 </svg>
               </div>
             </article>
 
-            <article class="atelier-card atelier-card-hover p-5 sm:p-6" data-spotlight-card data-motion-card>
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-2">
-                  <div class="w-9 h-9 rounded-xl bg-[var(--accent-clay-soft)] border border-[var(--accent-clay-border)] text-[var(--accent-clay)] flex items-center justify-center">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <article class="atelier-card atelier-card-hover capability-card" data-spotlight-card data-motion-card>
+              <div class="capability-row">
+                <div class="capability-body">
+                  <div class="card-icon-box icon-clay">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                       <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>
                     </svg>
                   </div>
-                  <h3 class="text-base font-bold text-[var(--ink-primary)]">Disiplin Atlet Petanque</h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                  <h3 class="capability-title">Disiplin Atlet Petanque</h3>
+                  <p class="capability-desc">
                     Akurasi lemparan bosi logam sedekat mungkin ke target cochonnet. Menempa fokus mental bertekanan tinggi dan presisi analitis.
                   </p>
                 </div>
-                <svg class="w-4 h-4 text-[var(--ink-muted)] shrink-0 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <svg width="16" height="16" class="card-hover-arrow" style="color: var(--ink-muted); flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
                 </svg>
               </div>
             </article>
 
-            <article class="atelier-card atelier-card-hover p-5 sm:p-6" data-spotlight-card data-motion-card>
-              <div class="flex items-start justify-between gap-4">
-                <div class="space-y-2">
-                  <div class="w-9 h-9 rounded-xl bg-[var(--accent-emerald-soft)] border border-[var(--accent-emerald-border)] text-[var(--accent-emerald)] flex items-center justify-center">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <article class="atelier-card atelier-card-hover capability-card" data-spotlight-card data-motion-card>
+              <div class="capability-row">
+                <div class="capability-body">
+                  <div class="card-icon-box icon-emerald">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                     </svg>
                   </div>
-                  <h3 class="text-base font-bold text-[var(--ink-primary)]">Arsitektur Mobile &amp; Desktop</h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                  <h3 class="capability-title">Arsitektur Mobile &amp; Desktop</h3>
+                  <p class="capability-desc">
                     Aplikasi lintas platform satu basis kode (Android, iOS, Windows) dengan database lokal SQLite dan penyimpanan instan Hive.
                   </p>
                 </div>
-                <svg class="w-4 h-4 text-[var(--ink-muted)] shrink-0 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <svg width="16" height="16" class="card-hover-arrow" style="color: var(--ink-muted); flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
                 </svg>
               </div>
             </article>
           </div>
-
         </div>
+
       </div>
     </section>
 
     <!-- ======================================================================
-         BAND 4: PARALLAX TECH STACK MATRIX (#keahlian)
+         BAND 4: TECH STACK MATRIX (#keahlian)
          ====================================================================== -->
-    <section id="keahlian" class="py-16 md:py-24 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] relative overflow-hidden">
-      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 relative">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-10 md:mb-12 items-end">
-          <div class="lg:col-span-7 space-y-2">
-            <div class="font-mono text-xs text-[var(--ink-muted)]">02 / Keterampilan Praktis</div>
-            <h2 class="font-display text-2xl sm:text-4xl font-semibold text-[var(--ink-primary)] tracking-tight" data-word-reveal>
+    <section id="keahlian" class="section-pad section-surface">
+      <div class="container">
+        <div class="section-head-split">
+          <div class="head-split-left">
+            <div class="section-index-label">02 / Keterampilan Praktis</div>
+            <h2 class="section-heading" data-word-reveal>
               Keahlian &amp; Tech Stack Produksi
             </h2>
           </div>
-          <div class="lg:col-span-5">
-            <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed" data-word-reveal>
+          <div class="head-split-right">
+            <p class="head-split-desc" data-word-reveal>
               Perangkat dan teknologi yang saya pakai setiap hari untuk merancang antarmuka web, aplikasi mobile offline-first, dan sistem informasi sekolah maupun UMKM.
             </p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <!-- Web Development -->
-          <div class="atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between gap-5" data-spotlight-card data-motion-card>
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="w-9 h-9 rounded-xl bg-[var(--accent-cobalt-soft)] border border-[var(--accent-cobalt-border)] text-[var(--accent-cobalt)] flex items-center justify-center">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+        <div class="skills-grid">
+          <div class="atelier-card atelier-card-hover skill-card" data-spotlight-card data-motion-card>
+            <div class="skill-card-top">
+              <div class="skill-card-meta">
+                <div class="card-icon-box icon-cobalt">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/>
                   </svg>
                 </div>
-                <span class="font-mono text-[11px] text-[var(--ink-muted)]">01</span>
+                <span class="section-index-label">01</span>
               </div>
               <div>
-                <h3 class="text-sm sm:text-base font-bold text-[var(--ink-primary)]">Web Development</h3>
-                <p class="text-xs text-[var(--ink-muted)] mt-1">Frontend modern dan antarmuka responsif.</p>
+                <h3 class="skill-card-title">Web Development</h3>
+                <p class="skill-card-sub">Frontend modern dan antarmuka responsif.</p>
               </div>
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="skill-tags">
               <span class="atelier-tag interactive-pill">HTML5</span>
               <span class="atelier-tag interactive-pill">CSS3</span>
               <span class="atelier-tag atelier-tag-cobalt interactive-pill">JavaScript ES6+</span>
@@ -531,23 +474,22 @@
             </div>
           </div>
 
-          <!-- Mobile Flutter -->
-          <div class="atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between gap-5" data-spotlight-card data-motion-card>
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-600/25 text-sky-700 flex items-center justify-center">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <div class="atelier-card atelier-card-hover skill-card" data-spotlight-card data-motion-card>
+            <div class="skill-card-top">
+              <div class="skill-card-meta">
+                <div class="card-icon-box icon-sky">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                   </svg>
                 </div>
-                <span class="font-mono text-[11px] text-[var(--ink-muted)]">02</span>
+                <span class="section-index-label">02</span>
               </div>
               <div>
-                <h3 class="text-sm sm:text-base font-bold text-[var(--ink-primary)]">Mobile Flutter</h3>
-                <p class="text-xs text-[var(--ink-muted)] mt-1">Aplikasi multi-OS Android, iOS, Windows.</p>
+                <h3 class="skill-card-title">Mobile Flutter</h3>
+                <p class="skill-card-sub">Aplikasi multi-OS Android, iOS, Windows.</p>
               </div>
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="skill-tags">
               <span class="atelier-tag atelier-tag-cobalt interactive-pill">Flutter</span>
               <span class="atelier-tag interactive-pill">Dart</span>
               <span class="atelier-tag interactive-pill">SQLite DB</span>
@@ -556,23 +498,22 @@
             </div>
           </div>
 
-          <!-- UI/UX & Frontend -->
-          <div class="atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between gap-5" data-spotlight-card data-motion-card>
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="w-9 h-9 rounded-xl bg-[var(--accent-emerald-soft)] border border-[var(--accent-emerald-border)] text-[var(--accent-emerald)] flex items-center justify-center">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <div class="atelier-card atelier-card-hover skill-card" data-spotlight-card data-motion-card>
+            <div class="skill-card-top">
+              <div class="skill-card-meta">
+                <div class="card-icon-box icon-emerald">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
                   </svg>
                 </div>
-                <span class="font-mono text-[11px] text-[var(--ink-muted)]">03</span>
+                <span class="section-index-label">03</span>
               </div>
               <div>
-                <h3 class="text-sm sm:text-base font-bold text-[var(--ink-primary)]">UI/UX &amp; Frontend</h3>
-                <p class="text-xs text-[var(--ink-muted)] mt-1">Sistem visual editorial dan interaktif.</p>
+                <h3 class="skill-card-title">UI/UX &amp; Frontend</h3>
+                <p class="skill-card-sub">Sistem visual editorial dan interaktif.</p>
               </div>
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="skill-tags">
               <span class="atelier-tag atelier-tag-emerald interactive-pill">Figma UI/UX</span>
               <span class="atelier-tag interactive-pill">Wireframing</span>
               <span class="atelier-tag interactive-pill">Design System</span>
@@ -581,23 +522,22 @@
             </div>
           </div>
 
-          <!-- Database & Desain -->
-          <div class="atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between gap-5" data-spotlight-card data-motion-card>
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="w-9 h-9 rounded-xl bg-[var(--accent-clay-soft)] border border-[var(--accent-clay-border)] text-[var(--accent-clay)] flex items-center justify-center">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <div class="atelier-card atelier-card-hover skill-card" data-spotlight-card data-motion-card>
+            <div class="skill-card-top">
+              <div class="skill-card-meta">
+                <div class="card-icon-box icon-clay">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
                   </svg>
                 </div>
-                <span class="font-mono text-[11px] text-[var(--ink-muted)]">04</span>
+                <span class="section-index-label">04</span>
               </div>
               <div>
-                <h3 class="text-sm sm:text-base font-bold text-[var(--ink-primary)]">Database &amp; Desain</h3>
-                <p class="text-xs text-[var(--ink-muted)] mt-1">Manajemen data dan identitas visual UMKM.</p>
+                <h3 class="skill-card-title">Database &amp; Desain</h3>
+                <p class="skill-card-sub">Manajemen data dan identitas visual UMKM.</p>
               </div>
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="skill-tags">
               <span class="atelier-tag atelier-tag-clay interactive-pill">Firestore &amp; JSON</span>
               <span class="atelier-tag interactive-pill">Branding Logo</span>
               <span class="atelier-tag interactive-pill">Desain Grafis</span>
@@ -612,27 +552,25 @@
     <!-- ======================================================================
          BAND 5: PINNED SECTION HORIZONTAL SCROLL SHOWCASE (#proyek)
          ====================================================================== -->
-    <section id="proyek" class="pinned-showcase-section border-t border-[var(--border-hairline)] py-14 md:py-16 min-h-screen flex flex-col justify-center">
-      <div class="max-w-6xl w-full mx-auto px-5 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+    <section id="proyek" class="pinned-showcase-section">
+      <div class="container projects-shell">
 
-        <!-- Pinned Header Bar: Title, Filter Bar (with Glider), & Horizontal Scroll Progress -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div class="space-y-2 max-w-xl">
-            <div class="flex items-center gap-3">
-              <span class="font-mono text-xs text-[var(--ink-muted)]">03 / Arsip Karya</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[var(--bg-tint)] text-[var(--ink-secondary)] hidden md:inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-cobalt)]"></span>
+        <div class="projects-head">
+          <div class="projects-title-group">
+            <div class="projects-kicker-row">
+              <span class="section-index-label">03 / Arsip Karya</span>
+              <span class="pin-hint-pill">
+                <span class="pin-hint-dot"></span>
                 Scroll untuk geser horizontal
               </span>
             </div>
-            <h2 class="font-display text-2xl sm:text-4xl font-semibold text-[var(--ink-primary)] tracking-tight" data-word-reveal>
+            <h2 class="section-heading" data-word-reveal>
               Semua Proyek &amp; Karya Teruji
             </h2>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-            <!-- Category Filter Bar with Gliding Pill -->
-            <div class="atelier-filter-bar overflow-x-auto max-w-full no-scrollbar" id="project-filter-bar" role="tablist" aria-label="Filter Kategori Proyek">
+          <div class="projects-controls">
+            <div class="atelier-filter-bar no-scrollbar" id="project-filter-bar" role="tablist" aria-label="Filter Kategori Proyek">
               <div class="filter-glider" id="filter-glider" aria-hidden="true"></div>
               <button class="glass-tab-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua (6)</button>
               <button class="glass-tab-btn" data-filter="web" role="tab" aria-selected="false">Web Modern</button>
@@ -640,25 +578,23 @@
               <button class="glass-tab-btn" data-filter="petanque" role="tab" aria-selected="false">Petanque &amp; UMKM</button>
             </div>
 
-            <!-- Horizontal Step Controls -->
-            <div class="hidden md:flex items-center gap-1.5">
-              <button type="button" id="track-prev-btn" class="btn-atelier-ghost px-2.5 py-2 rounded-full" aria-label="Geser proyek sebelumnya">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <div class="track-nav">
+              <button type="button" id="track-prev-btn" class="btn-atelier-ghost track-step-btn" aria-label="Geser proyek sebelumnya">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
               </button>
-              <span class="font-mono text-xs text-[var(--ink-muted)] px-1.5" id="horizontal-counter">01 / 06</span>
-              <button type="button" id="track-next-btn" class="btn-atelier-ghost px-2.5 py-2 rounded-full" aria-label="Geser proyek berikutnya">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              <span class="track-counter" id="horizontal-counter">01 / 06</span>
+              <button type="button" id="track-next-btn" class="btn-atelier-ghost track-step-btn" aria-label="Geser proyek berikutnya">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Horizontal Scroll Viewport (Pinned on Desktop >= 768px via GSAP ScrollTrigger) -->
-        <div class="horizontal-viewport no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0" id="horizontal-viewport">
-          <div class="horizontal-track pb-4" id="horizontal-track">
+        <div class="horizontal-viewport no-scrollbar" id="horizontal-viewport">
+          <div class="horizontal-track" id="horizontal-track">
 
             <!-- CARD 1: E-Raport Sekolah -->
-            <article class="project-card atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between cursor-pointer"
+            <article class="project-card atelier-card atelier-card-hover"
                      data-category="web"
                      data-project-id="eraport"
                      data-spotlight-card
@@ -666,79 +602,73 @@
                      tabindex="0"
                      role="button"
                      aria-label="Lihat detail Sistem Informasi E-Raport Sekolah">
-              <!-- Skeleton Shimmer Overlay (shown briefly during filter transitions) -->
               <div class="card-skeleton-overlay" aria-hidden="true">
-                <div class="space-y-4">
-                  <div class="h-28 rounded-xl skeleton-shimmer"></div>
-                  <div class="h-4 w-28 rounded skeleton-shimmer"></div>
-                  <div class="h-6 w-4/5 rounded skeleton-shimmer"></div>
-                  <div class="space-y-2">
-                    <div class="h-3.5 w-full rounded skeleton-shimmer"></div>
-                    <div class="h-3.5 w-5/6 rounded skeleton-shimmer"></div>
-                  </div>
+                <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                  <div class="skel-box skeleton-shimmer" style="height: 7rem;"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 7rem;"></div>
+                  <div class="skel-heading skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 82%;"></div>
                 </div>
-                <div class="h-9 w-full rounded-lg skeleton-shimmer"></div>
+                <div class="skel-box skeleton-shimmer" style="height: 2.25rem;"></div>
               </div>
 
-              <div class="space-y-4">
-                <!-- Architectural Schematic Preview Header -->
-                <div class="h-28 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 flex flex-col justify-between overflow-hidden card-preview-visual">
-                  <div class="flex items-center justify-between text-[10px] font-mono text-[var(--ink-muted)]">
+              <div class="card-main">
+                <div class="card-preview-box card-preview-visual">
+                  <div class="preview-header-line">
                     <span>RBAC // E-RAPORT</span>
-                    <span class="text-[var(--accent-emerald)] font-semibold">4 PERAN AKTIF</span>
+                    <span class="text-emerald" style="font-weight: 600;">4 PERAN AKTIF</span>
                   </div>
-                  <div class="grid grid-cols-4 gap-1.5">
-                    <div class="h-10 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-1.5 flex flex-col justify-between">
-                      <span class="w-3 h-1 rounded-full bg-[var(--accent-cobalt)]"></span>
-                      <span class="text-[9px] font-semibold text-[var(--ink-primary)]">Admin</span>
+                  <div class="rbac-grid">
+                    <div class="rbac-cell">
+                      <span class="rbac-bar" style="background-color: var(--accent-cobalt);"></span>
+                      <span>Admin</span>
                     </div>
-                    <div class="h-10 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-1.5 flex flex-col justify-between">
-                      <span class="w-3 h-1 rounded-full bg-[var(--accent-emerald)]"></span>
-                      <span class="text-[9px] font-semibold text-[var(--ink-primary)]">Guru</span>
+                    <div class="rbac-cell">
+                      <span class="rbac-bar" style="background-color: var(--accent-emerald);"></span>
+                      <span>Guru</span>
                     </div>
-                    <div class="h-10 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-1.5 flex flex-col justify-between">
-                      <span class="w-3 h-1 rounded-full bg-[var(--accent-clay)]"></span>
-                      <span class="text-[9px] font-semibold text-[var(--ink-primary)]">Wali</span>
+                    <div class="rbac-cell">
+                      <span class="rbac-bar" style="background-color: var(--accent-clay);"></span>
+                      <span>Wali</span>
                     </div>
-                    <div class="h-10 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-1.5 flex flex-col justify-between">
-                      <span class="w-3 h-1 rounded-full bg-[var(--ink-muted)]"></span>
-                      <span class="text-[9px] font-semibold text-[var(--ink-primary)]">Siswa</span>
+                    <div class="rbac-cell">
+                      <span class="rbac-bar" style="background-color: var(--ink-muted);"></span>
+                      <span>Siswa</span>
                     </div>
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2">
+                <div class="card-meta-row">
                   <span class="atelier-tag atelier-tag-cobalt">Web Application</span>
-                  <span class="font-mono text-[11px] text-[var(--ink-muted)]">Fullstack Web</span>
+                  <span class="section-index-label">Fullstack Web</span>
                 </div>
 
-                <div class="space-y-1.5">
-                  <h3 class="text-base sm:text-lg font-bold text-[var(--ink-primary)] leading-snug">
-                    Sistem Informasi E-Raport Sekolah
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
-                    Aplikasi web manajemen nilai berbasis peran (<strong class="text-[var(--ink-primary)]">Admin, Guru, Wali Kelas, Siswa</strong>) dengan isolasi data per kelas dan penjadwalan rilis nilai otomatis.
+                <div>
+                  <h3 class="card-title">Sistem Informasi E-Raport Sekolah</h3>
+                  <p class="card-desc" style="margin-top: 0.35rem;">
+                    Aplikasi web manajemen nilai berbasis peran (<strong style="color: var(--ink-primary);">Admin, Guru, Wali Kelas, Siswa</strong>) dengan isolasi data per kelas dan penjadwalan rilis nilai otomatis.
                   </p>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span class="atelier-tag">Role-Based Access</span>
                   <span class="atelier-tag">Isolasi Data</span>
                   <span class="atelier-tag atelier-tag-cobalt">Jadwal Otomatis</span>
                 </div>
               </div>
 
-              <div class="pt-4 mt-5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs font-semibold">
-                <span class="text-[var(--accent-emerald)]">Siap Pakai</span>
-                <span class="text-[var(--ink-primary)] inline-flex items-center gap-1">
+              <div class="card-footer">
+                <span class="text-emerald">Siap Pakai</span>
+                <span class="card-footer-cta">
                   Detail Arsitektur
-                  <svg class="w-3.5 h-3.5 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                  <svg width="14" height="14" class="card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
                 </span>
               </div>
             </article>
 
             <!-- CARD 2: POS Multi-Perangkat -->
-            <article class="project-card atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between cursor-pointer"
+            <article class="project-card atelier-card atelier-card-hover"
                      data-category="web mobile"
                      data-project-id="pos"
                      data-spotlight-card
@@ -747,68 +677,64 @@
                      role="button"
                      aria-label="Lihat detail Aplikasi Kasir POS Multi-Perangkat">
               <div class="card-skeleton-overlay" aria-hidden="true">
-                <div class="space-y-4">
-                  <div class="h-28 rounded-xl skeleton-shimmer"></div>
-                  <div class="h-4 w-28 rounded skeleton-shimmer"></div>
-                  <div class="h-6 w-4/5 rounded skeleton-shimmer"></div>
-                  <div class="space-y-2">
-                    <div class="h-3.5 w-full rounded skeleton-shimmer"></div>
-                    <div class="h-3.5 w-5/6 rounded skeleton-shimmer"></div>
-                  </div>
+                <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                  <div class="skel-box skeleton-shimmer" style="height: 7rem;"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 7rem;"></div>
+                  <div class="skel-heading skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 82%;"></div>
                 </div>
-                <div class="h-9 w-full rounded-lg skeleton-shimmer"></div>
+                <div class="skel-box skeleton-shimmer" style="height: 2.25rem;"></div>
               </div>
 
-              <div class="space-y-4">
-                <div class="h-28 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 flex flex-col justify-between overflow-hidden card-preview-visual">
-                  <div class="flex items-center justify-between text-[10px] font-mono text-[var(--ink-muted)]">
+              <div class="card-main">
+                <div class="card-preview-box card-preview-visual">
+                  <div class="preview-header-line">
                     <span>POS // LOCAL-SYNC</span>
-                    <span class="text-[var(--accent-emerald)] font-semibold">OFFLINE READY</span>
+                    <span class="text-emerald" style="font-weight: 600;">OFFLINE READY</span>
                   </div>
-                  <div class="flex items-center gap-2">
-                    <div class="flex-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-2 space-y-1">
-                      <div class="h-1.5 w-12 rounded bg-[#161513]/20"></div>
-                      <div class="h-1.5 w-16 rounded bg-[#147a47]/40"></div>
+                  <div class="pos-preview-row">
+                    <div class="pos-lines">
+                      <div class="pos-bar-ink"></div>
+                      <div class="pos-bar-green"></div>
                     </div>
-                    <div class="w-16 rounded-lg bg-[var(--ink-primary)] text-[var(--bg-canvas)] p-2 text-center">
-                      <div class="text-[9px] font-mono opacity-75">ORDER</div>
-                      <div class="text-[11px] font-bold">SYNC</div>
+                    <div class="pos-badge-dark">
+                      <div class="font-mono" style="font-size: 0.56rem; opacity: 0.75;">ORDER</div>
+                      <div style="font-size: 0.68rem; font-weight: 700;">SYNC</div>
                     </div>
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2">
+                <div class="card-meta-row">
                   <span class="atelier-tag atelier-tag-emerald">Point of Sale</span>
-                  <span class="font-mono text-[11px] text-[var(--ink-muted)]">Multi-Device</span>
+                  <span class="section-index-label">Multi-Device</span>
                 </div>
 
-                <div class="space-y-1.5">
-                  <h3 class="text-base sm:text-lg font-bold text-[var(--ink-primary)] leading-snug">
-                    Aplikasi Kasir / POS Multi-Perangkat
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
-                    Sistem kasir kafe offline-capable dengan pembagian hak akses (<strong class="text-[var(--ink-primary)]">Kasir/Admin, Pramusaji, Pimpinan</strong>) di jaringan lokal maupun perangkat Android.
+                <div>
+                  <h3 class="card-title">Aplikasi Kasir / POS Multi-Perangkat</h3>
+                  <p class="card-desc" style="margin-top: 0.35rem;">
+                    Sistem kasir kafe offline-capable dengan pembagian hak akses (<strong style="color: var(--ink-primary);">Kasir/Admin, Pramusaji, Pimpinan</strong>) di jaringan lokal maupun perangkat Android.
                   </p>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span class="atelier-tag">Offline-Capable</span>
                   <span class="atelier-tag">Jaringan Lokal</span>
                   <span class="atelier-tag atelier-tag-emerald">Android Ready</span>
                 </div>
               </div>
 
-              <div class="pt-4 mt-5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs font-semibold">
-                <span class="text-[var(--ink-muted)]">Kafe &amp; Retail</span>
-                <span class="text-[var(--ink-primary)] inline-flex items-center gap-1">
+              <div class="card-footer">
+                <span style="color: var(--ink-muted);">Kafe &amp; Retail</span>
+                <span class="card-footer-cta">
                   Detail Arsitektur
-                  <svg class="w-3.5 h-3.5 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                  <svg width="14" height="14" class="card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
                 </span>
               </div>
             </article>
 
             <!-- CARD 3: Absensi PKL Jarak Jauh -->
-            <article class="project-card atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between cursor-pointer"
+            <article class="project-card atelier-card atelier-card-hover"
                      data-category="web mobile"
                      data-project-id="absensi"
                      data-spotlight-card
@@ -817,64 +743,60 @@
                      role="button"
                      aria-label="Lihat detail Aplikasi Absensi PKL Jarak Jauh">
               <div class="card-skeleton-overlay" aria-hidden="true">
-                <div class="space-y-4">
-                  <div class="h-28 rounded-xl skeleton-shimmer"></div>
-                  <div class="h-4 w-28 rounded skeleton-shimmer"></div>
-                  <div class="h-6 w-4/5 rounded skeleton-shimmer"></div>
-                  <div class="space-y-2">
-                    <div class="h-3.5 w-full rounded skeleton-shimmer"></div>
-                    <div class="h-3.5 w-5/6 rounded skeleton-shimmer"></div>
-                  </div>
+                <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                  <div class="skel-box skeleton-shimmer" style="height: 7rem;"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 7rem;"></div>
+                  <div class="skel-heading skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 82%;"></div>
                 </div>
-                <div class="h-9 w-full rounded-lg skeleton-shimmer"></div>
+                <div class="skel-box skeleton-shimmer" style="height: 2.25rem;"></div>
               </div>
 
-              <div class="space-y-4">
-                <div class="h-28 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 flex items-center justify-between overflow-hidden card-preview-visual">
-                  <div class="space-y-1.5">
-                    <div class="text-[10px] font-mono text-[var(--ink-muted)]">GPS // GEOFENCING</div>
-                    <div class="text-xs font-bold text-[var(--ink-primary)]">3.5952° N, 98.6722° E</div>
-                    <div class="inline-block text-[10px] font-semibold text-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 rounded">Radius Terverifikasi</div>
+              <div class="card-main">
+                <div class="card-preview-box card-preview-gps card-preview-visual">
+                  <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                    <div class="font-mono" style="font-size: 0.625rem; color: var(--ink-muted);">GPS // GEOFENCING</div>
+                    <div class="gps-coords">3.5952° N, 98.6722° E</div>
+                    <div class="gps-pill">Radius Terverifikasi</div>
                   </div>
-                  <div class="w-16 h-16 rounded-full border border-dashed border-[var(--accent-cobalt)] flex items-center justify-center relative shrink-0">
-                    <div class="w-9 h-9 rounded-full bg-[var(--accent-cobalt-soft)] border border-[var(--accent-cobalt-border)] flex items-center justify-center">
-                      <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-cobalt)]"></span>
+                  <div class="gps-radar">
+                    <div class="gps-radar-inner">
+                      <span class="gps-dot"></span>
                     </div>
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2">
+                <div class="card-meta-row">
                   <span class="atelier-tag atelier-tag-cobalt">Geofencing &amp; GPS</span>
-                  <span class="font-mono text-[11px] text-[var(--ink-muted)]">Location-Based</span>
+                  <span class="section-index-label">Location-Based</span>
                 </div>
 
-                <div class="space-y-1.5">
-                  <h3 class="text-base sm:text-lg font-bold text-[var(--ink-primary)] leading-snug">
-                    Aplikasi Absensi PKL Jarak Jauh
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                <div>
+                  <h3 class="card-title">Aplikasi Absensi PKL Jarak Jauh</h3>
+                  <p class="card-desc" style="margin-top: 0.35rem;">
                     Aplikasi pemantauan kehadiran siswa magang dengan verifikasi titik koordinat GPS dan antarmuka responsif untuk mencegah kecurangan presensi.
                   </p>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span class="atelier-tag">Verifikasi GPS</span>
                   <span class="atelier-tag">Antarmuka Responsif</span>
                   <span class="atelier-tag atelier-tag-cobalt">Real-Time</span>
                 </div>
               </div>
 
-              <div class="pt-4 mt-5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs font-semibold">
-                <span class="text-[var(--ink-muted)]">Presisi Radius Magang</span>
-                <span class="text-[var(--ink-primary)] inline-flex items-center gap-1">
+              <div class="card-footer">
+                <span style="color: var(--ink-muted);">Presisi Radius Magang</span>
+                <span class="card-footer-cta">
                   Detail Arsitektur
-                  <svg class="w-3.5 h-3.5 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                  <svg width="14" height="14" class="card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
                 </span>
               </div>
             </article>
 
             <!-- CARD 4: Peminjaman Barang & Catatan Offline (Flutter) -->
-            <article class="project-card atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between cursor-pointer"
+            <article class="project-card atelier-card atelier-card-hover"
                      data-category="mobile"
                      data-project-id="flutter"
                      data-spotlight-card
@@ -883,63 +805,59 @@
                      role="button"
                      aria-label="Lihat detail Aplikasi Peminjaman Barang dan Catatan Offline Flutter">
               <div class="card-skeleton-overlay" aria-hidden="true">
-                <div class="space-y-4">
-                  <div class="h-28 rounded-xl skeleton-shimmer"></div>
-                  <div class="h-4 w-28 rounded skeleton-shimmer"></div>
-                  <div class="h-6 w-4/5 rounded skeleton-shimmer"></div>
-                  <div class="space-y-2">
-                    <div class="h-3.5 w-full rounded skeleton-shimmer"></div>
-                    <div class="h-3.5 w-5/6 rounded skeleton-shimmer"></div>
-                  </div>
+                <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                  <div class="skel-box skeleton-shimmer" style="height: 7rem;"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 7rem;"></div>
+                  <div class="skel-heading skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 82%;"></div>
                 </div>
-                <div class="h-9 w-full rounded-lg skeleton-shimmer"></div>
+                <div class="skel-box skeleton-shimmer" style="height: 2.25rem;"></div>
               </div>
 
-              <div class="space-y-4">
-                <div class="h-28 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 flex flex-col justify-between overflow-hidden card-preview-visual">
-                  <div class="flex items-center justify-between text-[10px] font-mono text-[var(--ink-muted)]">
+              <div class="card-main">
+                <div class="card-preview-box card-preview-visual">
+                  <div class="preview-header-line">
                     <span>FLUTTER // DART</span>
-                    <span class="text-sky-700 font-semibold">SQLITE + HIVE</span>
+                    <span class="text-sky" style="font-weight: 600;">SQLITE + HIVE</span>
                   </div>
-                  <div class="flex items-center gap-2">
-                    <div class="px-2.5 py-1.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[10px] font-semibold text-[var(--ink-primary)]">Android</div>
-                    <div class="px-2.5 py-1.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[10px] font-semibold text-[var(--ink-primary)]">iOS</div>
-                    <div class="px-2.5 py-1.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[10px] font-semibold text-[var(--ink-primary)]">Windows</div>
+                  <div class="platform-chip-row">
+                    <div class="platform-chip">Android</div>
+                    <div class="platform-chip">iOS</div>
+                    <div class="platform-chip">Windows</div>
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2">
+                <div class="card-meta-row">
                   <span class="atelier-tag atelier-tag-cobalt">Flutter Mobile</span>
-                  <span class="font-mono text-[11px] text-[var(--ink-muted)]">Cross-Platform</span>
+                  <span class="section-index-label">Cross-Platform</span>
                 </div>
 
-                <div class="space-y-1.5">
-                  <h3 class="text-base sm:text-lg font-bold text-[var(--ink-primary)] leading-snug">
-                    Peminjaman Barang &amp; Catatan Offline
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
-                    Aplikasi lintas platform (<strong class="text-[var(--ink-primary)]">Android, iOS, Windows</strong>) memakai database lokal SQLite dan Hive untuk penyimpanan data instan tanpa internet.
+                <div>
+                  <h3 class="card-title">Peminjaman Barang &amp; Catatan Offline</h3>
+                  <p class="card-desc" style="margin-top: 0.35rem;">
+                    Aplikasi lintas platform (<strong style="color: var(--ink-primary);">Android, iOS, Windows</strong>) memakai database lokal SQLite dan Hive untuk penyimpanan data instan tanpa internet.
                   </p>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span class="atelier-tag atelier-tag-cobalt">Flutter &amp; Dart</span>
                   <span class="atelier-tag">SQLite DB</span>
                   <span class="atelier-tag">Hive Fast Storage</span>
                 </div>
               </div>
 
-              <div class="pt-4 mt-5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs font-semibold">
-                <span class="text-sky-700">Multi-OS Ready</span>
-                <span class="text-[var(--ink-primary)] inline-flex items-center gap-1">
+              <div class="card-footer">
+                <span class="text-sky">Multi-OS Ready</span>
+                <span class="card-footer-cta">
                   Detail Arsitektur
-                  <svg class="w-3.5 h-3.5 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                  <svg width="14" height="14" class="card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
                 </span>
               </div>
             </article>
 
             <!-- CARD 5: Branding & Desain Grafis UMKM -->
-            <article class="project-card atelier-card atelier-card-hover p-5 sm:p-6 flex flex-col justify-between cursor-pointer"
+            <article class="project-card atelier-card atelier-card-hover"
                      data-category="petanque"
                      data-project-id="umkm"
                      data-spotlight-card
@@ -948,62 +866,58 @@
                      role="button"
                      aria-label="Lihat detail Branding dan Desain Grafis UMKM Medan">
               <div class="card-skeleton-overlay" aria-hidden="true">
-                <div class="space-y-4">
-                  <div class="h-28 rounded-xl skeleton-shimmer"></div>
-                  <div class="h-4 w-28 rounded skeleton-shimmer"></div>
-                  <div class="h-6 w-4/5 rounded skeleton-shimmer"></div>
-                  <div class="space-y-2">
-                    <div class="h-3.5 w-full rounded skeleton-shimmer"></div>
-                    <div class="h-3.5 w-5/6 rounded skeleton-shimmer"></div>
-                  </div>
+                <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                  <div class="skel-box skeleton-shimmer" style="height: 7rem;"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 7rem;"></div>
+                  <div class="skel-heading skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 82%;"></div>
                 </div>
-                <div class="h-9 w-full rounded-lg skeleton-shimmer"></div>
+                <div class="skel-box skeleton-shimmer" style="height: 2.25rem;"></div>
               </div>
 
-              <div class="space-y-4">
-                <div class="h-28 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 flex flex-col justify-between overflow-hidden card-preview-visual">
-                  <div class="flex items-center justify-between text-[10px] font-mono text-[var(--ink-muted)]">
+              <div class="card-main">
+                <div class="card-preview-box card-preview-visual">
+                  <div class="preview-header-line">
                     <span>BRANDING // UMKM MEDAN</span>
-                    <span class="text-[var(--accent-clay)] font-semibold">VISUAL SYSTEM</span>
+                    <span class="text-clay" style="font-weight: 600;">VISUAL SYSTEM</span>
                   </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-2 font-display italic text-xs font-semibold text-[var(--ink-primary)]">Isori Coffee</div>
-                    <div class="rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-2 font-display text-xs font-semibold text-[var(--accent-clay)]">Gingsul</div>
+                  <div class="brand-showcase-grid">
+                    <div class="brand-tile text-italic">Isori Coffee</div>
+                    <div class="brand-tile text-clay">Gingsul</div>
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2">
+                <div class="card-meta-row">
                   <span class="atelier-tag atelier-tag-clay">Desain &amp; Identitas</span>
-                  <span class="font-mono text-[11px] text-[var(--ink-muted)]">Branding Lokal</span>
+                  <span class="section-index-label">Branding Lokal</span>
                 </div>
 
-                <div class="space-y-1.5">
-                  <h3 class="text-base sm:text-lg font-bold text-[var(--ink-primary)] leading-snug">
-                    Branding &amp; Desain Grafis UMKM Medan
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
-                    Pembuatan identitas visual dan logo untuk pelaku usaha lokal di Medan, termasuk jenama <strong class="text-[var(--ink-primary)]">Isori Coffee</strong> dan <strong class="text-[var(--ink-primary)]">Gingsul Telur Gulung</strong>.
+                <div>
+                  <h3 class="card-title">Branding &amp; Desain Grafis UMKM Medan</h3>
+                  <p class="card-desc" style="margin-top: 0.35rem;">
+                    Pembuatan identitas visual dan logo untuk pelaku usaha lokal di Medan, termasuk jenama <strong style="color: var(--ink-primary);">Isori Coffee</strong> dan <strong style="color: var(--ink-primary);">Gingsul Telur Gulung</strong>.
                   </p>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span class="atelier-tag">Isori Coffee</span>
                   <span class="atelier-tag">Gingsul Telur Gulung</span>
                   <span class="atelier-tag atelier-tag-clay">Logo &amp; Visual</span>
                 </div>
               </div>
 
-              <div class="pt-4 mt-5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs font-semibold">
-                <span class="text-[var(--ink-muted)]">UMKM Kota Medan</span>
-                <span class="text-[var(--ink-primary)] inline-flex items-center gap-1">
+              <div class="card-footer">
+                <span style="color: var(--ink-muted);">UMKM Kota Medan</span>
+                <span class="card-footer-cta">
                   Detail Arsitektur
-                  <svg class="w-3.5 h-3.5 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                  <svg width="14" height="14" class="card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
                 </span>
               </div>
             </article>
 
             <!-- CARD 6: Atlet Petanque Kota Medan (Featured Wide Editorial Card) -->
-            <article class="project-card project-card-wide atelier-card atelier-card-hover p-6 sm:p-7 border-[var(--accent-clay-border)] bg-[var(--bg-surface)] flex flex-col justify-between cursor-pointer"
+            <article class="project-card project-card-wide atelier-card atelier-card-hover"
                      data-category="petanque"
                      data-project-id="petanque"
                      data-spotlight-card
@@ -1012,61 +926,57 @@
                      role="button"
                      aria-label="Lihat detail Prestasi Atlet Petanque Muda Asal Kota Medan">
               <div class="card-skeleton-overlay" aria-hidden="true">
-                <div class="space-y-4">
-                  <div class="h-28 rounded-xl skeleton-shimmer"></div>
-                  <div class="h-5 w-36 rounded skeleton-shimmer"></div>
-                  <div class="h-7 w-4/5 rounded skeleton-shimmer"></div>
-                  <div class="space-y-2">
-                    <div class="h-3.5 w-full rounded skeleton-shimmer"></div>
-                    <div class="h-3.5 w-5/6 rounded skeleton-shimmer"></div>
-                  </div>
+                <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                  <div class="skel-box skeleton-shimmer" style="height: 7rem;"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 9rem;"></div>
+                  <div class="skel-heading skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer"></div>
+                  <div class="skel-line skeleton-shimmer" style="width: 82%;"></div>
                 </div>
-                <div class="h-9 w-full rounded-lg skeleton-shimmer"></div>
+                <div class="skel-box skeleton-shimmer" style="height: 2.25rem;"></div>
               </div>
 
-              <div class="space-y-4">
-                <div class="h-28 rounded-xl border border-[var(--accent-clay-border)] bg-[var(--bg-elevated)] p-3.5 flex items-center justify-between gap-4 overflow-hidden card-preview-visual">
-                  <div class="space-y-1 min-w-0">
-                    <span class="font-mono text-[10px] text-[var(--accent-clay)] font-semibold">ATLET KOTA MEDAN // JULI 2026</span>
-                    <div class="font-display text-lg font-semibold text-[var(--ink-primary)] truncate">Liputan Media Olahraga</div>
-                    <div class="text-xs text-[var(--ink-secondary)]">Akurasi bosi logam &amp; fokus mental kompetitif</div>
+              <div class="card-main">
+                <div class="card-preview-box card-preview-clay card-preview-visual">
+                  <div style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 0.2rem;">
+                    <span class="font-mono text-clay" style="font-size: 0.625rem; font-weight: 600;">ATLET KOTA MEDAN // JULI 2026</span>
+                    <div class="font-display" style="font-size: 1.05rem; font-weight: 600; color: var(--ink-primary);">Liputan Media Olahraga</div>
+                    <div style="font-size: 0.74rem; color: var(--ink-secondary);">Akurasi bosi logam &amp; fokus mental kompetitif</div>
                   </div>
-                  <div class="media-shimmer-box img-parallax-frame w-20 h-20 rounded-xl border border-[var(--accent-clay-border)] shrink-0">
+                  <div class="media-shimmer-box img-parallax-frame athlete-thumb">
                     <div class="media-shimmer-layer skeleton-shimmer" aria-hidden="true"></div>
                     <img src="syam.png"
                          alt="Syam Atlet Petanque Kota Medan"
                          data-image-parallax="11"
-                         class="w-full h-full object-cover object-[center_28%] opacity-0"
+                         class="portrait-img opacity-0"
                          onload="this.classList.remove('opacity-0'); this.parentElement?.classList.add('is-loaded');">
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2">
+                <div class="card-meta-row">
                   <span class="atelier-tag atelier-tag-clay">Prestasi Olahraga Lapangan</span>
-                  <span class="font-mono text-[11px] text-[var(--accent-clay)]">Featured Story</span>
+                  <span class="font-mono text-clay" style="font-size: 0.6875rem;">Featured Story</span>
                 </div>
 
-                <div class="space-y-1.5">
-                  <h3 class="font-display text-xl sm:text-2xl font-semibold text-[var(--ink-primary)] leading-snug">
-                    Atlet Petanque Muda Asal Kota Medan
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
-                    Aktif berlatih dan berkompetisi pada cabang olahraga Petanque serta <strong class="text-[var(--ink-primary)]">diliput oleh media lokal Medan pada Juli 2026</strong>. Mentalitas tenang, presisi, dan pantang menyerah di arena menjadi fondasi saat merancang sistem perangkat lunak.
+                <div>
+                  <h3 class="card-title-featured">Atlet Petanque Muda Asal Kota Medan</h3>
+                  <p class="card-desc" style="margin-top: 0.35rem;">
+                    Aktif berlatih dan berkompetisi pada cabang olahraga Petanque serta <strong style="color: var(--ink-primary);">diliput oleh media lokal Medan pada Juli 2026</strong>. Mentalitas tenang, presisi, dan pantang menyerah di arena menjadi fondasi saat merancang sistem perangkat lunak.
                   </p>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5">
+                <div class="skill-tags">
                   <span class="atelier-tag atelier-tag-clay">Liputan Media Juli 2026</span>
                   <span class="atelier-tag">Konsentrasi Mental</span>
                   <span class="atelier-tag">Akurasi Bosi</span>
                 </div>
               </div>
 
-              <div class="pt-4 mt-5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs font-semibold">
-                <span class="text-[var(--accent-clay)]">Mentalitas Juara</span>
-                <span class="text-[var(--ink-primary)] inline-flex items-center gap-1">
+              <div class="card-footer">
+                <span class="text-clay">Mentalitas Juara</span>
+                <span class="card-footer-cta">
                   Baca Cerita Lengkap
-                  <svg class="w-3.5 h-3.5 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                  <svg width="14" height="14" class="card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
                 </span>
               </div>
             </article>
@@ -1074,12 +984,11 @@
           </div>
         </div>
 
-        <!-- Horizontal Track Progress Gauge -->
-        <div class="flex items-center gap-4 pt-1">
-          <div class="flex-1 h-1 rounded-full bg-[var(--bg-tint)] overflow-hidden">
-            <div id="horizontal-progress-fill" class="h-full w-full bg-[var(--ink-primary)] origin-left scale-x-0 transition-transform duration-150"></div>
+        <div class="progress-row">
+          <div class="progress-track">
+            <div id="horizontal-progress-fill" class="progress-fill"></div>
           </div>
-          <span class="font-mono text-[11px] text-[var(--ink-muted)] md:hidden">Geser ke samping untuk jelajah</span>
+          <span class="mobile-swipe-hint">Geser ke samping</span>
         </div>
 
       </div>
@@ -1088,119 +997,108 @@
     <!-- ======================================================================
          BAND 6: PARALLAX DARK-INK SHOWCASE — PORTAL PORPROVSU (#live-showcase)
          ====================================================================== -->
-    <section id="live-showcase" class="py-16 md:py-24 bg-[var(--bg-ink)] text-[var(--ink-on-dark)] relative overflow-hidden">
-      <!-- Subtle Architectural Parallax Grid -->
-      <div class="pointer-events-none absolute inset-0 opacity-[0.07]"
-           style="background-image: linear-gradient(to right, #f7f4ee 1px, transparent 1px), linear-gradient(to bottom, #f7f4ee 1px, transparent 1px); background-size: 48px 48px;"
-           data-parallax-y="-34" aria-hidden="true"></div>
+    <section id="live-showcase" class="section-pad section-dark">
+      <div class="dark-parallax-grid" data-parallax-y="-34" aria-hidden="true"></div>
 
-      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 relative">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="container" style="position: relative;">
+        <div class="live-grid">
 
-          <!-- Left Column: Live Showcase Narrative -->
-          <div class="lg:col-span-6 space-y-6 min-w-0">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="font-mono text-xs text-[var(--ink-on-dark-muted)]">04 / Live Deployment</span>
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div class="live-copy">
+            <div class="live-kicker-row">
+              <span class="font-mono" style="font-size: 0.75rem; color: var(--ink-on-dark-muted);">04 / Live Deployment</span>
+              <span class="live-badge">
+                <span class="live-dot"></span>
                 Live di Vercel
               </span>
             </div>
 
-            <h2 class="font-display text-2xl sm:text-4xl font-semibold text-[var(--ink-on-dark)] tracking-tight leading-tight" data-word-reveal>
+            <h2 class="live-heading" data-word-reveal>
               Portal Resmi PORPROVSU Sumatera Utara
             </h2>
 
-            <p class="text-sm sm:text-base text-[var(--ink-on-dark-muted)] leading-relaxed" data-word-reveal>
-              Salah satu karya web publik yang sudah saya hosting di <a href="https://porprovsu.vercel.app" target="_blank" rel="noopener noreferrer" class="font-mono text-sky-300 hover:text-sky-200 underline underline-offset-4">porprovsu.vercel.app</a>. Portal Pekan Olahraga Provinsi Sumatera Utara ini menyajikan klasemen medali kabupaten/kota, data atlet dan pelatih, lokasi cabang olahraga, serta jadwal pertandingan berbasis Firebase Firestore.
+            <p class="live-desc" data-word-reveal>
+              Salah satu karya web publik yang sudah saya hosting di <a href="https://porprovsu.vercel.app" target="_blank" rel="noopener noreferrer" class="live-link-inline">porprovsu.vercel.app</a>. Portal Pekan Olahraga Provinsi Sumatera Utara ini menyajikan klasemen medali kabupaten/kota, data atlet dan pelatih, lokasi cabang olahraga, serta jadwal pertandingan berbasis Firebase Firestore.
             </p>
 
-            <div class="flex flex-wrap gap-2">
-              <span class="text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[var(--ink-on-dark)]">Firebase Firestore</span>
-              <span class="text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[var(--ink-on-dark)]">Klasemen Medali &amp; Jadwal</span>
-              <span class="text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[var(--ink-on-dark)]">Data Atlet &amp; Pelatih</span>
+            <div class="live-pill-list">
+              <span class="live-pill">Firebase Firestore</span>
+              <span class="live-pill">Klasemen Medali &amp; Jadwal</span>
+              <span class="live-pill">Data Atlet &amp; Pelatih</span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="https://porprovsu.vercel.app" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--bg-canvas)] text-[var(--ink-primary)] font-semibold text-sm hover:bg-white transition-colors active:scale-[0.98]" data-magnetic>
+            <div>
+              <a href="https://porprovsu.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-dark-cta" data-magnetic>
                 <span>Kunjungi porprovsu.vercel.app</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                 </svg>
               </a>
             </div>
           </div>
 
-          <!-- Right Column: Parallax Interactive Browser Mockup with Skeleton Shimmer Hydration -->
-          <div class="lg:col-span-6 min-w-0" data-parallax-y="22">
-            <div class="rounded-2xl border border-white/15 bg-[var(--bg-ink-soft)] shadow-2xl overflow-hidden" id="live-preview-card">
-              <!-- Browser Top Chrome -->
-              <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#e05b4f]"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#eab308]"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#22c55e]"></span>
+          <div class="live-preview-col" data-parallax-y="22">
+            <div class="live-browser" id="live-preview-card">
+              <div class="browser-chrome">
+                <div class="browser-dots">
+                  <span class="browser-dot" style="background-color: #e05b4f;"></span>
+                  <span class="browser-dot" style="background-color: #eab308;"></span>
+                  <span class="browser-dot" style="background-color: #22c55e;"></span>
                 </div>
-                <a href="https://porprovsu.vercel.app" target="_blank" rel="noopener noreferrer"
-                   class="font-mono text-[11px] text-[var(--ink-on-dark-muted)] hover:text-white truncate">
+                <a href="https://porprovsu.vercel.app" target="_blank" rel="noopener noreferrer" class="browser-url">
                   https://porprovsu.vercel.app
                 </a>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">HTTPS</span>
+                <span class="browser-https">HTTPS</span>
               </div>
 
-              <!-- Preview Viewport: Switches smoothly from Skeleton Shimmer to Live Preview Content -->
-              <div class="p-5 sm:p-6 relative min-h-[250px]">
-                <!-- Dark Skeleton Shimmer Layer -->
-                <div id="live-preview-skeleton" class="space-y-4 hidden" aria-hidden="true">
-                  <div class="flex items-center justify-between">
-                    <div class="h-5 w-40 rounded-md skeleton-shimmer-dark"></div>
-                    <div class="h-5 w-20 rounded-full skeleton-shimmer-dark"></div>
+              <div class="browser-viewport">
+                <div id="live-preview-skeleton" class="hidden" style="display: flex; flex-direction: column; gap: 1rem;" aria-hidden="true">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div class="skeleton-shimmer-dark" style="height: 1.25rem; width: 10rem; border-radius: 0.4rem;"></div>
+                    <div class="skeleton-shimmer-dark" style="height: 1.25rem; width: 5rem; border-radius: 9999px;"></div>
                   </div>
-                  <div class="grid grid-cols-3 gap-3">
-                    <div class="h-16 rounded-xl skeleton-shimmer-dark"></div>
-                    <div class="h-16 rounded-xl skeleton-shimmer-dark"></div>
-                    <div class="h-16 rounded-xl skeleton-shimmer-dark"></div>
+                  <div class="live-modules-grid">
+                    <div class="skeleton-shimmer-dark" style="height: 4rem; border-radius: 0.75rem;"></div>
+                    <div class="skeleton-shimmer-dark" style="height: 4rem; border-radius: 0.75rem;"></div>
+                    <div class="skeleton-shimmer-dark" style="height: 4rem; border-radius: 0.75rem;"></div>
                   </div>
-                  <div class="space-y-2.5 pt-1">
-                    <div class="h-9 w-full rounded-lg skeleton-shimmer-dark"></div>
-                    <div class="h-9 w-full rounded-lg skeleton-shimmer-dark"></div>
+                  <div class="live-status-list">
+                    <div class="skeleton-shimmer-dark" style="height: 2.25rem; border-radius: 0.55rem;"></div>
+                    <div class="skeleton-shimmer-dark" style="height: 2.25rem; border-radius: 0.55rem;"></div>
                   </div>
                 </div>
 
-                <!-- Hydrated PORPROVSU Preview Content -->
-                <div id="live-preview-content" class="space-y-4">
-                  <div class="flex items-center justify-between gap-2">
+                <div id="live-preview-content" style="display: flex; flex-direction: column; gap: 1rem;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
                     <div>
-                      <div class="text-[11px] font-mono text-[var(--ink-on-dark-muted)]">FIRESTORE REAL-TIME PORTAL</div>
-                      <div class="font-display text-lg font-semibold text-white">Pekan Olahraga Provinsi Sumut</div>
+                      <div class="font-mono" style="font-size: 0.6875rem; color: var(--ink-on-dark-muted);">FIRESTORE REAL-TIME PORTAL</div>
+                      <div class="font-display" style="font-size: 1.125rem; font-weight: 600; color: #ffffff;">Pekan Olahraga Provinsi Sumut</div>
                     </div>
-                    <span class="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-1 rounded-full">Online</span>
+                    <span class="font-mono" style="font-size: 0.6875rem; color: #6ee7b7; background: rgba(16,185,129,0.1); border: 1px solid rgba(52,211,153,0.25); padding: 0.25rem 0.65rem; border-radius: 9999px;">Online</span>
                   </div>
 
-                  <div class="grid grid-cols-3 gap-3">
-                    <div class="rounded-xl bg-white/5 border border-white/10 p-3">
-                      <div class="text-[10px] font-mono text-[var(--ink-on-dark-muted)]">MODUL</div>
-                      <div class="text-sm font-bold text-white mt-0.5">Klasemen Medali</div>
+                  <div class="live-modules-grid">
+                    <div class="live-module-card">
+                      <div class="font-mono" style="font-size: 0.625rem; color: var(--ink-on-dark-muted);">MODUL</div>
+                      <div style="font-size: 0.85rem; font-weight: 700; color: #ffffff; margin-top: 0.2rem;">Klasemen Medali</div>
                     </div>
-                    <div class="rounded-xl bg-white/5 border border-white/10 p-3">
-                      <div class="text-[10px] font-mono text-[var(--ink-on-dark-muted)]">DIREKTORI</div>
-                      <div class="text-sm font-bold text-white mt-0.5">Atlet &amp; Pelatih</div>
+                    <div class="live-module-card">
+                      <div class="font-mono" style="font-size: 0.625rem; color: var(--ink-on-dark-muted);">DIREKTORI</div>
+                      <div style="font-size: 0.85rem; font-weight: 700; color: #ffffff; margin-top: 0.2rem;">Atlet &amp; Pelatih</div>
                     </div>
-                    <div class="rounded-xl bg-white/5 border border-white/10 p-3">
-                      <div class="text-[10px] font-mono text-[var(--ink-on-dark-muted)]">ARENA</div>
-                      <div class="text-sm font-bold text-white mt-0.5">Lokasi &amp; Jadwal</div>
+                    <div class="live-module-card">
+                      <div class="font-mono" style="font-size: 0.625rem; color: var(--ink-on-dark-muted);">ARENA</div>
+                      <div style="font-size: 0.85rem; font-weight: 700; color: #ffffff; margin-top: 0.2rem;">Lokasi &amp; Jadwal</div>
                     </div>
                   </div>
 
-                  <div class="space-y-2 pt-1">
-                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs">
-                      <span class="text-[var(--ink-on-dark)] font-medium">Sinkronisasi Klasemen Kabupaten/Kota</span>
-                      <span class="font-mono text-emerald-300 text-[11px]">Aktif</span>
+                  <div class="live-status-list">
+                    <div class="live-status-row">
+                      <span>Sinkronisasi Klasemen Kabupaten/Kota</span>
+                      <span class="font-mono" style="color: #6ee7b7; font-size: 0.6875rem;">Aktif</span>
                     </div>
-                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs">
-                      <span class="text-[var(--ink-on-dark)] font-medium">Akses Publik via Vercel Edge Network</span>
-                      <span class="font-mono text-sky-300 text-[11px]">200 OK</span>
+                    <div class="live-status-row">
+                      <span>Akses Publik via Vercel Edge Network</span>
+                      <span class="font-mono" style="color: #7dd3fc; font-size: 0.6875rem;">200 OK</span>
                     </div>
                   </div>
                 </div>
@@ -1215,64 +1113,60 @@
     <!-- ======================================================================
          BAND 7: KONTAK & SOSIAL MEDIA (#kontak)
          ====================================================================== -->
-    <section id="kontak" class="py-16 md:py-24 relative">
-      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <section id="kontak" class="section-pad">
+      <div class="container">
+        <div class="contact-grid">
 
-          <div class="lg:col-span-5 space-y-3">
-            <div class="font-mono text-xs text-[var(--ink-muted)]">05 / Hubungi Langsung</div>
-            <h2 class="font-display text-2xl sm:text-4xl font-semibold text-[var(--ink-primary)] tracking-tight" data-word-reveal>
+          <div class="contact-intro">
+            <div class="section-index-label">05 / Hubungi Langsung</div>
+            <h2 class="section-heading" data-word-reveal>
               Kontak &amp; Kolaborasi
             </h2>
-            <p class="text-sm text-[var(--ink-secondary)] leading-relaxed" data-word-reveal>
+            <p class="head-split-desc" data-word-reveal>
               Terbuka untuk kolaborasi pengembangan aplikasi web, mobile Flutter, diskusi rekayasa perangkat lunak, maupun seputar cabang olahraga Petanque.
             </p>
           </div>
 
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            <!-- Instagram Card -->
-            <div class="atelier-card atelier-card-hover p-6 flex flex-col justify-between gap-6" data-spotlight-card data-motion-card>
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <div class="w-11 h-11 rounded-xl bg-[var(--accent-clay-soft)] border border-[var(--accent-clay-border)] text-[var(--accent-clay)] flex items-center justify-center">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <div class="contact-cards-grid">
+            <div class="atelier-card atelier-card-hover contact-card" data-spotlight-card data-motion-card>
+              <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                <div class="contact-card-top">
+                  <div class="contact-icon-box icon-clay">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                   </div>
-                  <button type="button" class="btn-atelier-ghost text-[11px] py-1 px-2.5 copy-handle-btn" data-copy="@syam_ahza_at_kr">
+                  <button type="button" class="btn-atelier-ghost btn-compact copy-handle-btn" data-copy="@syam_ahza_at_kr">
                     Salin Handle
                   </button>
                 </div>
                 <div>
-                  <h3 class="text-base font-bold text-[var(--ink-primary)]">Instagram</h3>
-                  <p class="font-mono text-xs text-[var(--ink-muted)] mt-0.5">@syam_ahza_at_kr</p>
+                  <h3 class="card-title">Instagram</h3>
+                  <p class="font-mono" style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.2rem;">@syam_ahza_at_kr</p>
                 </div>
               </div>
-              <a href="https://www.instagram.com/syam_ahza_at_kr/" target="_blank" rel="noopener noreferrer"
-                 class="btn-atelier-secondary w-full text-xs py-2.5">
+              <a href="https://www.instagram.com/syam_ahza_at_kr/" target="_blank" rel="noopener noreferrer" class="btn-atelier-secondary btn-compact btn-full">
                 <span>Kirim DM Instagram</span>
-                <svg class="w-3.5 h-3.5 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                <svg width="14" height="14" class="card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
               </a>
             </div>
 
-            <!-- TikTok Card -->
-            <div class="atelier-card atelier-card-hover p-6 flex flex-col justify-between gap-6" data-spotlight-card data-motion-card>
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <div class="w-11 h-11 rounded-xl bg-[var(--ink-primary)] text-[var(--bg-canvas)] flex items-center justify-center">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            <div class="atelier-card atelier-card-hover contact-card" data-spotlight-card data-motion-card>
+              <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                <div class="contact-card-top">
+                  <div class="contact-icon-box icon-ink">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
                   </div>
-                  <button type="button" class="btn-atelier-ghost text-[11px] py-1 px-2.5 copy-handle-btn" data-copy="@orang_hideng">
+                  <button type="button" class="btn-atelier-ghost btn-compact copy-handle-btn" data-copy="@orang_hideng">
                     Salin Handle
                   </button>
                 </div>
                 <div>
-                  <h3 class="text-base font-bold text-[var(--ink-primary)]">TikTok</h3>
-                  <p class="font-mono text-xs text-[var(--ink-muted)] mt-0.5">@orang_hideng</p>
+                  <h3 class="card-title">TikTok</h3>
+                  <p class="font-mono" style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.2rem;">@orang_hideng</p>
                 </div>
               </div>
-              <a href="https://www.tiktok.com/@orang_hideng" target="_blank" rel="noopener noreferrer"
-                 class="btn-atelier-secondary w-full text-xs py-2.5">
+              <a href="https://www.tiktok.com/@orang_hideng" target="_blank" rel="noopener noreferrer" class="btn-atelier-secondary btn-compact btn-full">
                 <span>Kirim DM TikTok</span>
-                <svg class="w-3.5 h-3.5 card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                <svg width="14" height="14" class="card-hover-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
               </a>
             </div>
           </div>
@@ -1284,63 +1178,61 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] py-8 text-xs text-[var(--ink-muted)] relative z-10">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full overflow-hidden border border-[var(--border-strong)] shrink-0">
-          <img src="syam.png" alt="Syam" class="w-full h-full object-cover object-top">
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-avatar" style="width: 2rem; height: 2rem;">
+          <img src="syam.png" alt="Syam">
         </div>
         <div>
-          <div class="font-display font-semibold text-[var(--ink-primary)] text-sm">Muhammad Syam Ahza Tarigan</div>
-          <p class="text-[11px] text-[var(--ink-muted)]">SMK Tritech Informatika Medan — Atlet Petanque Kota Medan</p>
+          <div class="brand-name" style="font-size: 0.88rem;">Muhammad Syam Ahza Tarigan</div>
+          <p class="brand-sub">SMK Tritech Informatika Medan — Atlet Petanque Kota Medan</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-5 font-medium text-[var(--ink-secondary)]">
-        <a href="https://porprovsu.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink-primary)] transition-colors">PORPROVSU</a>
-        <a href="https://www.instagram.com/syam_ahza_at_kr/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-clay)] transition-colors">Instagram</a>
-        <a href="https://www.tiktok.com/@orang_hideng" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink-primary)] transition-colors">TikTok</a>
+      <div class="footer-links">
+        <a href="https://porprovsu.vercel.app" target="_blank" rel="noopener noreferrer">PORPROVSU</a>
+        <a href="https://www.instagram.com/syam_ahza_at_kr/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@orang_hideng" target="_blank" rel="noopener noreferrer">TikTok</a>
       </div>
 
-      <div class="text-[11px]">
+      <div>
         &copy; 2026 Muhammad Syam Ahza Tarigan
       </div>
     </div>
   </footer>
 
   <!-- INTERACTIVE PROJECT DOSSIER MODAL (Skeleton Shimmer -> Details) -->
-  <div id="project-modal" class="atelier-modal-backdrop fixed inset-0 z-50 bg-[#161513]/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="atelier-modal-panel w-full max-w-xl rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-hairline)] shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-[var(--border-hairline)] flex items-center justify-between gap-4 bg-[var(--bg-surface)]">
-        <span class="font-mono text-xs text-[var(--ink-muted)]" id="modal-category">DOSSIER PROYEK</span>
-        <button type="button" id="modal-close-btn" class="btn-atelier-ghost p-1.5 rounded-lg" aria-label="Tutup modal detail">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  <div id="project-modal" class="atelier-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="atelier-modal-panel">
+      <div class="modal-header">
+        <span class="section-index-label" id="modal-category">DOSSIER PROYEK</span>
+        <button type="button" id="modal-close-btn" class="btn-atelier-ghost btn-icon-only" aria-label="Tutup modal detail">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="p-6">
-        <!-- Modal Skeleton Shimmer -->
-        <div id="modal-skeleton" class="space-y-4 hidden" aria-hidden="true">
-          <div class="h-7 w-3/4 rounded-lg skeleton-shimmer"></div>
-          <div class="space-y-2">
-            <div class="h-4 w-full rounded skeleton-shimmer"></div>
-            <div class="h-4 w-11/12 rounded skeleton-shimmer"></div>
-            <div class="h-4 w-4/5 rounded skeleton-shimmer"></div>
+      <div class="modal-body-wrap">
+        <div id="modal-skeleton" class="hidden" style="display: flex; flex-direction: column; gap: 0.9rem;" aria-hidden="true">
+          <div class="skel-heading skeleton-shimmer"></div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="skel-line skeleton-shimmer"></div>
+            <div class="skel-line skeleton-shimmer" style="width: 92%;"></div>
+            <div class="skel-line skeleton-shimmer" style="width: 80%;"></div>
           </div>
-          <div class="grid grid-cols-2 gap-3 pt-2">
-            <div class="h-16 rounded-xl skeleton-shimmer"></div>
-            <div class="h-16 rounded-xl skeleton-shimmer"></div>
+          <div class="modal-highlights-grid">
+            <div class="skel-box skeleton-shimmer" style="height: 4rem;"></div>
+            <div class="skel-box skeleton-shimmer" style="height: 4rem;"></div>
           </div>
         </div>
 
-        <!-- Modal Hydrated Content -->
-        <div id="modal-body" class="space-y-5">
-          <div class="space-y-2">
-            <h3 id="modal-title" class="font-display text-2xl font-semibold text-[var(--ink-primary)] leading-snug"></h3>
-            <p id="modal-summary" class="text-sm text-[var(--ink-secondary)] leading-relaxed"></p>
+        <div id="modal-body">
+          <div>
+            <h3 id="modal-title" class="modal-title"></h3>
+            <p id="modal-summary" class="modal-summary"></p>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="modal-highlights"></div>
-          <div class="flex flex-wrap gap-1.5 pt-1" id="modal-tags"></div>
+          <div class="modal-highlights-grid" id="modal-highlights"></div>
+          <div class="modal-tags-row" id="modal-tags"></div>
         </div>
       </div>
     </div>
@@ -1349,8 +1241,8 @@
   <!-- EDITORIAL PAGE TRANSITION CURTAIN -->
   <div id="page-transition-curtain" class="page-transition-curtain" aria-hidden="true">
     <div class="page-transition-inner" id="page-transition-inner">
-      <div class="font-mono text-xs text-[var(--ink-on-dark-muted)] mb-1" id="page-transition-index">ATELIER</div>
-      <div class="font-display text-2xl sm:text-4xl font-semibold text-[var(--ink-on-dark)]" id="page-transition-label">Memuat Bagian</div>
+      <div class="font-mono" style="font-size: 0.75rem; color: var(--ink-on-dark-muted); margin-bottom: 0.25rem;" id="page-transition-index">ATELIER</div>
+      <div class="font-display" style="font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 600; color: var(--ink-on-dark);" id="page-transition-label">Memuat Bagian</div>
     </div>
   </div>
 

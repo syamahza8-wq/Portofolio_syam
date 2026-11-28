@@ -134,24 +134,24 @@ function showToast(title, message, type = 'info') {
   const toast = document.createElement('div');
   toast.className = 'toast';
 
-  let iconClass = 'bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] border-[var(--accent-cobalt-border)]';
-  let iconSvg = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+  let iconClass = 'toast-icon';
+  let iconSvg = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
 
   if (type === 'success') {
-    iconClass = 'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] border-[var(--accent-emerald-border)]';
-    iconSvg = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+    iconClass = 'toast-icon toast-icon-success';
+    iconSvg = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
   }
 
   toast.innerHTML = `
-    <div class="w-7 h-7 rounded-lg border ${iconClass} flex items-center justify-center shrink-0">
+    <div class="${iconClass}">
       ${iconSvg}
     </div>
-    <div class="flex-1 text-xs sm:text-sm min-w-0">
-      <div class="font-bold text-[var(--ink-primary)] truncate">${title}</div>
-      <div class="text-xs text-[var(--ink-muted)] mt-0.5">${message}</div>
+    <div class="toast-body">
+      <div class="toast-title">${title}</div>
+      <div class="toast-msg">${message}</div>
     </div>
-    <button type="button" class="text-[var(--ink-muted)] hover:text-[var(--ink-primary)] p-1 rounded" aria-label="Tutup notifikasi">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <button type="button" class="toast-close" aria-label="Tutup notifikasi">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   `;
 
@@ -329,8 +329,9 @@ function initPageTransitionNavigation(hasGsap, reducedMotion) {
   const labelEl = document.getElementById('page-transition-label');
 
   const jumpToTarget = (href, target) => {
-    const pinnedSt = href === '#proyek' && window.ScrollTrigger ? window.ScrollTrigger.getById('pinned-projects') : null;
-    const offset = href === '#proyek' || href === '#top' ? 0 : -64;
+    const isDesktop = window.innerWidth >= 768;
+    const pinnedSt = isDesktop && href === '#proyek' && window.ScrollTrigger ? window.ScrollTrigger.getById('pinned-projects') : null;
+    const offset = href === '#top' || (isDesktop && href === '#proyek') ? 0 : -64;
     const numericY = pinnedSt
       ? pinnedSt.start
       : href === '#top'
@@ -657,11 +658,15 @@ function initPinnedHorizontalScroll() {
     { passive: true }
   );
 
-  // Desktop Prev / Next step buttons scrub along the pinned ScrollTrigger span
+  // Prev / Next step buttons: scrub pinned ScrollTrigger on desktop, smooth horizontal scroll on mobile
   const stepPinnedTrack = (direction) => {
-    const st = horizontalScrollTrigger;
-    if (!st) return;
+    if (window.innerWidth < 768 || !horizontalScrollTrigger) {
+      const cardWidth = viewport.querySelector('.project-card')?.offsetWidth || 300;
+      viewport.scrollBy({ left: direction * (cardWidth + 20), behavior: 'smooth' });
+      return;
+    }
 
+    const st = horizontalScrollTrigger;
     const visibleCount = Array.from(document.querySelectorAll('.project-card')).filter(
       (c) => c.style.display !== 'none'
     ).length;
@@ -866,9 +871,9 @@ function initProjectModal() {
       highlightsEl.innerHTML = data.highlights
         .map(
           (item) => `
-          <div class="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
-            <div class="text-[10px] font-mono text-[var(--ink-muted)] uppercase">${item.label}</div>
-            <div class="text-xs sm:text-sm font-bold text-[var(--ink-primary)] mt-0.5">${item.value}</div>
+          <div class="modal-highlight-card">
+            <div class="modal-highlight-label">${item.label}</div>
+            <div class="modal-highlight-value">${item.value}</div>
           </div>
         `
         )
